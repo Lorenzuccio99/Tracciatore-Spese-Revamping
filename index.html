@@ -1870,8 +1870,28 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
 @media(prefers-reduced-transparency:reduce){body.rev3[data-glass="clear"] #bottomNav.rev3-nav{background:var(--surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}body.rev3[data-glass="clear"] #bottomNav.rev3-nav::before,body.rev3[data-glass="clear"] #bottomNav.rev3-nav::after{display:none!important}}
 </style>
 
+<style id="inline-entry-refinement">
+body.rev3 #home #entryModal.inline-entry{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-height:none!important;padding:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;z-index:auto!important;display:none!important;scroll-margin-top:calc(118px + env(safe-area-inset-top));}
+body.rev3 #home #entryModal.expanded,body.rev3 #home #entryModal.closing{display:block!important;}
+body.rev3 #home #entryModal #movementEntry{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;padding:0!important;margin:0!important;border-radius:26px!important;box-shadow:0 10px 24px rgba(18,36,64,.10),inset 0 1px 0 rgba(255,255,255,.55)!important;background:var(--surface)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+body.rev3 #home #entryModal.expanded #movementEntry{animation:inlineEntryIn .25s cubic-bezier(.2,.8,.2,1) both!important;}
+body.rev3 #home #entryModal.closing #movementEntry{animation:inlineEntryOut .18s ease both!important;pointer-events:none;}
+@keyframes inlineEntryIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes inlineEntryOut{to{opacity:0;transform:translateY(-6px) scale(.99)}}
+body.rev3 #home #entryModal #movementEntry>.card-title{border:0!important;padding:12px 16px 0!important;}
+body.rev3 #home #entryModal .entry-scroll{padding:10px 16px 16px!important;overflow:visible!important;max-height:none!important;}
+body.rev3 #home #entryModal .inline-amount{text-align:center;padding:5px 0 9px;}
+body.rev3 #home #entryModal .inline-amount #mAmount{text-align:center;font-size:34px!important;letter-spacing:-.045em!important;height:58px!important;background:transparent!important;border:0!important;box-shadow:none!important;}
+body.rev3 #home #entryModal .inline-amount #mAmount:focus{box-shadow:0 0 0 2px #6298df55!important;}
+body.rev3 #navAdd svg{transition:transform .23s cubic-bezier(.2,.8,.2,1)!important;}body.rev3 #navAdd[aria-expanded="true"] svg{transform:rotate(45deg)!important;}
+body.rev3 #menu .recurring-soon{color:#8a6200!important;}body.rev3.dark-mode #menu .recurring-soon{color:#f3c45b!important;}
+body.rev3 #menu .goal-target{color:#141820!important;}body.rev3.dark-mode #menu .goal-target{color:#f1f5fc!important;}
+body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #messageModalText{white-space:pre-line;}
+@media(prefers-reduced-motion:reduce){body.rev3 #home #entryModal #movementEntry{animation:none!important;}body.rev3 #navAdd svg{transition:none!important;}}
+</style>
+
 </head>
-<body data-app-version="4.3" class="rev3">
+<body data-app-version="4.4" class="rev3">
   <div id="revampBackdrop" aria-hidden="true"></div>
   <div class="shell">
     <div class="sticky-head">
@@ -1900,6 +1920,21 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
             <div class="balance-top"><span class="eyebrow">IL TUO MESE</span><span id="periodRange"></span></div>
             <div id="dashboardStats"></div>
           </article>
+<div class="inline-entry" id="entryModal" aria-hidden="true"><article class="card card-pad form-card" id="movementEntry" role="region" aria-labelledby="entryTitle">
+            <div class="card-title"><div><h2 id="entryTitle">Nuovo Movimento</h2></div><button class="icon-btn" type="button" id="entryClose" aria-label="Chiudi inserimento">×</button></div><div class="entry-scroll"><span class="pill blue" id="modePill">Nuovo</span><div class="entry-types" aria-label="Tipo movimento"><button type="button" data-entry-type="uscita">↘ Uscita</button><button type="button" data-entry-type="entrata">↗ Entrata</button></div>
+            <form id="movementForm">
+              <input type="hidden" id="editId" />
+              <div class="fields"><div class="field inline-amount"><label for="mAmount">Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0,00 €" required /></div><div class="field"><label for="mDesc">Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Es. Stipendio, Spesa coop..." /></div></div>
+              <div class="fields bottom">
+                <div class="field entry-native-type"><label>Tipo</label><select class="select" id="mType"><option value="uscita" selected>Uscita</option><option value="entrata">Entrata</option></select></div>
+                <div class="field">
+                  <label for="mCategory">Categoria</label>
+                  <select class="select" id="mCategory" required></select>
+                </div>
+                <div class="field"><label for="mDate">Data</label><input class="input" type="date" id="mDate" required /></div><div style="display:flex;gap:10px;align-items:center"><button class="primary" style="flex:1" id="saveMovement" type="submit">+ Aggiungi movimento</button><button class="secondary" id="cancelEdit" type="button" style="display:none">Annulla</button></div>
+              </div>
+            </form></div>
+          </article></div>
           <section class="home-insights"><div class="section-heading"><h2>In evidenza</h2><span>Il punto sulle tue finanze</span></div><div class="insight-list" id="infoStrip"></div></section>
           <section class="home-budget"><div class="section-heading"><h2>Budget categorie</h2><button class="text-link" type="button" id="homeBudgetLink">Vedi tutti ›</button></div><div class="preview-list" id="homeBudgetPreview"></div></section>
           <section class="home-recent"><div class="section-heading"><h2>Ultimi movimenti</h2><button class="text-link" type="button" id="homeMovementsLink">Vedi tutti ›</button></div><div class="preview-list" id="homeRecent"></div></section>
@@ -2052,26 +2087,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     </main>
   </div>
 
-<div class="modal-backdrop entry-backdrop" id="entryModal" aria-hidden="true"><article class="card card-pad form-card" id="movementEntry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-            <div class="card-title"><div><h2 id="entryTitle">Nuovo Movimento</h2></div><button class="icon-btn" type="button" id="entryClose" aria-label="Chiudi">×</button></div><div class="entry-scroll"><span class="pill blue" id="modePill">Nuovo</span><div class="entry-types" aria-label="Tipo movimento"><button type="button" data-entry-type="uscita">↘ Uscita</button><button type="button" data-entry-type="entrata">↗ Entrata</button></div>
-            <form id="movementForm">
-              <input type="hidden" id="editId" />
-              <div class="fields">
-                <div class="field"><label>Data</label><input class="input" type="date" id="mDate" required /></div>
-                <div class="field"><label>Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Es. Stipendio, Spesa coop..." /></div>
-                <div class="field"><label>Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0,00 €" required /></div>
-              </div>
-              <div class="fields bottom">
-                <div class="field entry-native-type"><label>Tipo</label><select class="select" id="mType"><option value="uscita" selected>Uscita</option><option value="entrata">Entrata</option></select></div>
-                <div class="field">
-                  <label>Categoria</label>
-                  <select class="select" id="mCategory" required></select>
-                </div>
-                <div style="display:flex;gap:10px;align-items:center"><button class="primary" style="flex:1" id="saveMovement" type="submit">+ Aggiungi movimento</button><button class="secondary" id="cancelEdit" type="button" style="display:none">Annulla</button></div>
-              </div>
-            </form></div>
-          </article></div>
-<nav class="liquid-nav rev3-nav" id="bottomNav" aria-label="Navigazione principale"><button type="button" class="nav-item nav-home-btn" data-tab="home" aria-label="Home"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Home</span></button><button type="button" class="nav-item " data-tab="movements" aria-label="Movimenti"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="nav-label">Movimenti</span></button><button type="button" class="nav-add" id="navAdd" aria-label="Aggiungi movimento"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="nav-item " data-tab="analysis" aria-label="Analisi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-5M12 16V4M18 16V8"/></svg></span><span class="nav-label">Analisi</span></button><button type="button" class="nav-item" data-tab="menu" aria-label="Menu rapido"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="6" cy="6" r="1" fill="currentColor"/></svg></span><span class="nav-label">Menu rapido</span></button><span class="nav-drag-lens" id="navDragLens" aria-hidden="true"></span></nav>
+<nav class="liquid-nav rev3-nav" id="bottomNav" aria-label="Navigazione principale"><button type="button" class="nav-item nav-home-btn" data-tab="home" aria-label="Home"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Home</span></button><button type="button" class="nav-item " data-tab="movements" aria-label="Movimenti"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="nav-label">Movimenti</span></button><button type="button" class="nav-add" id="navAdd" aria-label="Aggiungi movimento" aria-controls="entryModal" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="nav-item " data-tab="analysis" aria-label="Analisi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-5M12 16V4M18 16V8"/></svg></span><span class="nav-label">Analisi</span></button><button type="button" class="nav-item" data-tab="menu" aria-label="Menu rapido"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="6" cy="6" r="1" fill="currentColor"/></svg></span><span class="nav-label">Menu rapido</span></button><span class="nav-drag-lens" id="navDragLens" aria-hidden="true"></span></nav>
 
 
 
@@ -2278,6 +2294,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     });
 
 
+    function v44ValidDate(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&dateKey(toDate(value))===value;}
     function normalizeV40Settings(s,theme){
       const choice=(v,allowed,fallback)=>allowed.includes(v)?v:fallback;
       s.themeMode=choice(s.themeMode,['light','dark','auto'],theme==='dark'?'dark':'light');s.glassMode='clear';s.motionMode='standard';s.palette=choice(s.palette,['glacier','jade','amethyst','sand'],'glacier');s.hideHomeBalance=s.hideHomeBalance===true||(!('hideHomeBalance' in s)&&s.privacyAmounts===true);s.backupReminder=choice(s.backupReminder,['monthly','weekly','off'],'monthly');s.privacyAmounts=false;
@@ -2286,7 +2303,8 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
       const money=x=>Number.isFinite(Number(x))&&Number(x)>=0?Math.round(Number(x)*100)/100:0;
       const name=x=>String(x||'').trim().slice(0,100);
       s.savedSummaries=clean(s.savedSummaries,x=>name(x.name)?{id:String(x.id||uid()),name:name(x.name),createdAt:String(x.createdAt||''),items:clean(x.items,m=>({id:String(m.id||uid()),desc:name(m.desc),category:name(m.category),date:String(m.date||''),amount:money(m.amount)}))}:null);
-      s.recurringExpenses=clean(s.recurringExpenses,x=>name(x.name)&&money(x.amount)>0?{id:String(x.id||uid()),name:name(x.name),amount:money(x.amount),frequency:x.frequency==='yearly'?'yearly':'monthly',anchorDay:Math.min(31,Math.max(1,Number(x.anchorDay)||Number(String(x.date).slice(8,10))||1)),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isFinite(Date.parse(x.date))?x.date:dateKey(new Date())}:null);
+      s.recurringExpenses=clean(s.recurringExpenses,x=>name(x.name)&&money(x.amount)>0?{id:String(x.id||uid()),name:name(x.name),amount:money(x.amount),frequency:x.frequency==='yearly'?'yearly':'monthly',anchorDay:Math.min(31,Math.max(1,Number(x.anchorDay)||Number(String(x.date).slice(8,10))||1)),date:v44ValidDate(x.date)?x.date:dateKey(new Date()),endDate:v44ValidDate(x.endDate)?x.endDate:''}:null);
+      s.expiredRecurringNotices=clean(s.expiredRecurringNotices,x=>name(x.name)&&v44ValidDate(x.endDate)?{id:String(x.id||uid()),name:name(x.name),endDate:x.endDate}:null);
       s.personalGoals=clean(s.personalGoals,x=>name(x.name)&&money(x.target)>0?{id:String(x.id||uid()),name:name(x.name),target:money(x.target),saved:money(x.saved)}:null);
       return s;
     }
@@ -2303,9 +2321,28 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     function v41AnnualDetail(a,year,i){const r=a.rows.find(x=>x.labelMonth===i);return `<div class="v41-detail"><strong>${monthNames[i]} ${year}</strong>${r?`<div class="drawer-grid">${v40Metric('Entrate',r.entrate,'annual-income')}${v40Metric('Uscite',r.uscite,'annual-expense')}${v40Metric('Saldo',r.saldo,annualBalanceTone(r.saldo))}</div>`:'<p>Nessun movimento registrato.</p>'}</div>`;}
     function v41Days(date,base=todayKey()){const ms=x=>{const [y,m,d]=x.split('-').map(Number);return Date.UTC(y,m-1,d);};return Math.round((ms(date)-ms(base))/86400000);}
     function v41NextDate(r){const d=toDate(r.date),day=r.anchorDay||d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(r.frequency==='yearly'?12:1));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return dateKey(d);}
-    function v41Due(r){const days=v41Days(r.date);return {days,label:days<0?'Scaduta da '+(-days)+' g':days===0?'Scade oggi':days===1?'Scade domani':'Tra '+days+' giorni',kind:days<0?'late':days<=7?'soon':'future'};}
-    function v41RecurringOverview(rows){let next30=0,count=0,overdue=0,soon=0;for(const r of rows){let d={...r};if(v41Days(d.date)<0){overdue++;continue;}if(v41Days(d.date)<=7)soon++;for(let n=0;n<3&&v41Days(d.date)<=30;n++){next30+=d.amount;count++;d.date=v41NextDate(d);}}return `<div class="drawer-grid">${v40Metric('Prossimi 30 giorni',next30)}<div class="drawer-metric"><span>Scadenze nei prossimi 30 gg</span><b>${count}</b></div></div><div class="v41-due-summary"><span class="v41-due late">${overdue} scadute</span><span class="v41-due soon">${soon} entro 7 giorni</span></div><small>Previsione delle ricorrenze non scadute; le arretrate sono segnalate a parte.</small>`;}
-    function v41RecurringForm(r=null){return `<form id="v40RecurringForm" ${r?'data-edit-id="'+escapeHtml(r.id)+'"':''}><label>Nome<input name="name" required maxlength="100" placeholder="Es. Netflix" value="${escapeHtml(r?.name||'')}"></label><label>Importo (€)<input name="amount" type="number" min="0.01" max="100000000" step="0.01" required value="${r?.amount??''}"></label><label>Frequenza<select name="frequency"><option value="monthly" ${r?.frequency!=='yearly'?'selected':''}>Mensile</option><option value="yearly" ${r?.frequency==='yearly'?'selected':''}>Annuale</option></select></label><label>Prossima scadenza<input name="date" type="date" required value="${r?.date||todayKey()}"></label><button class="primary" type="submit">${r?'Salva modifiche':'Aggiungi'}</button>${r?'<button class="secondary" type="button" data-v41-cancel-edit> Annulla</button>':''}</form>`;}
+    function v44HasNext(r){return !r.endDate||r.date<=r.endDate;}
+    function v41Due(r){if(!v44HasNext(r))return {label:'Ultima rata trascorsa',kind:'future'};const days=v41Days(r.date);return {days,label:days===0?'Scade oggi':days===1?'Scade domani':'Tra '+days+' giorni',kind:days<=7?'soon':'future'};}
+    function v44Forecast(rows,days){let total=0,count=0,soon=0;for(const r of rows){let d={...r};if(v44HasNext(d)&&v41Days(d.date)>=0&&v41Days(d.date)<=7)soon++;for(let n=0;n<15&&v44HasNext(d)&&v41Days(d.date)<=days;n++){if(v41Days(d.date)>=0){total+=Math.round(d.amount*100);count++;}d.date=v41NextDate(d);}}return {total:total/100,count,soon};}
+    function v41RecurringOverview(rows){const {total,count,soon}=v44Forecast(rows,30);return `<div class="drawer-grid">${v40Metric('Prossimi 30 giorni',total,'recurring-soon')}<div class="drawer-metric"><span>Scadenze nei prossimi 30 gg</span><b>${count}</b></div></div><div class="v41-due-summary"><span class="v41-due soon">${soon} entro 7 giorni</span></div><small>Proiezioni fino alla data di fine inclusa. Le scadenze trascorse vengono aggiornate automaticamente, senza registrare pagamenti.</small>`;}
+    function v41RecurringForm(r=null){return `<form id="v40RecurringForm" ${r?'data-edit-id="'+escapeHtml(r.id)+'"':''}><label>Nome<input name="name" required maxlength="100" placeholder="Es. Netflix" value="${escapeHtml(r?.name||'')}"></label><label>Importo (€)<input name="amount" type="number" min="0.01" max="100000000" step="0.01" required value="${r?.amount??''}"></label><label>Frequenza<select name="frequency"><option value="monthly" ${r?.frequency!=='yearly'?'selected':''}>Mensile</option><option value="yearly" ${r?.frequency==='yearly'?'selected':''}>Annuale</option></select></label><label>Prossima scadenza<input name="date" type="date" required value="${r?.date||todayKey()}"></label><label>Durata<select name="duration"><option value="none" ${!r?.endDate?'selected':''}>Senza scadenza finale</option><option value="fixed" ${r?.endDate?'selected':''}>Con data di fine</option></select></label><label class="recurring-end-field" ${r?.endDate?'':'hidden'}>Data di fine (inclusa)<input name="endDate" type="date" ${r?.endDate?'required':''} value="${r?.endDate||''}"></label><small>Il giorno dopo la data di fine la ricorrenza viene rimossa e ricevi un avviso in app.</small><button class="primary" type="submit">${r?'Salva modifiche':'Aggiungi'}</button>${r?'<button class="secondary" type="button" data-v41-cancel-edit> Annulla</button>':''}</form>`;}
+    function v44RefreshRecurring(today=todayKey()){
+      const s=state.settings;let changed=false;const keep=[];
+      for(const r of s.recurringExpenses){
+        if(r.endDate&&r.endDate<today){s.expiredRecurringNotices.push({id:r.id,name:r.name,endDate:r.endDate});changed=true;continue;}
+        // Jump by whole months/years to avoid looping through years of missed dates.
+        if(r.date<today){const a=toDate(r.date),b=toDate(today),step=r.frequency==='yearly'?12:1;const diff=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();const jumps=Math.max(0,Math.floor(diff/step));if(jumps){a.setDate(1);a.setMonth(a.getMonth()+jumps*step);a.setDate(Math.min(r.anchorDay||1,new Date(a.getFullYear(),a.getMonth()+1,0).getDate()));r.date=dateKey(a);}if(r.date<today)r.date=v41NextDate(r);changed=true;}
+        keep.push(r);
+      }
+      if(changed){s.recurringExpenses=keep;saveState();}return changed;
+    }
+    let v44NoticeShown=null;
+    function v44ShowExpired(){
+      if(document.hidden||isAnyOverlayOpen()||document.activeElement?.matches('input,textarea,select')||!state.settings.expiredRecurringNotices.length)return;
+      const rows=state.settings.expiredRecurringNotices.slice();const msg=rows.map(r=>`${r.name} · fine ${formatDate(toDate(r.endDate))}`).join('\n')+'\nLe spese ricorrenti sono state rimosse. I movimenti registrati non sono stati modificati.';
+      showAppPopup(msg);document.getElementById('messageModalTitle').textContent=rows.length===1?'Spesa ricorrente scaduta':'Spese ricorrenti scadute';v44NoticeShown={rows,msg};
+    }
+    function v44RecurringTick(){if(document.hidden)return;const changed=v44RefreshRecurring();if(changed){renderDashboard();if(activeTab==='menu'&&document.getElementById('sideMenu').dataset.panel==='recurring'&&!document.getElementById('v41RecurringEditor')?.open)renderDrawerContent('recurring');}v44ShowExpired();}
     function v40Annual(year){const rows=buildArchive().filter(r=>r.labelYear===year&&r.count>0);return {entrate:rows.reduce((s,r)=>s+r.entrate,0),uscite:rows.reduce((s,r)=>s+r.uscite,0),saldo:rows.reduce((s,r)=>s+r.saldo,0),count:rows.length,rows};}
     function v40Metric(label,value,tone=''){return `<div class="drawer-metric"><span>${escapeHtml(label)}</span><b class="v40-sensitive ${tone}">${fmt.format(value)}</b></div>`;}
     function annualBalanceTone(value){return value>0?'annual-positive':value<0?'annual-negative':'annual-neutral';}
@@ -2320,17 +2357,17 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
       }else if(panel==='summaries'){
         body=card('Riepiloghi personali','<p>In Movimenti → Calcola spese → Salva puoi archiviare un gruppo di spese, anche di mesi diversi. È una fotografia del calcolo: non cambia i saldi e non si aggiorna se modifichi i movimenti originali.</p>')+s.savedSummaries.map(r=>card(escapeHtml(r.name),`<div class="v40-row"><div><strong class="v40-sensitive">${fmt.format(sum(r.items))}</strong><small>${r.items.length} spese · ${escapeHtml(r.createdAt?new Date(r.createdAt).toLocaleDateString('it-IT'):'')}</small></div>${remove('savedSummaries',r.id)}</div><details><summary>Dettaglio spese</summary>${r.items.map(m=>`<div class="drawer-row"><div>${escapeHtml(m.desc)}<small>${escapeHtml(m.date)} · ${escapeHtml(m.category)}</small></div><b>${fmt.format(m.amount)}</b></div>`).join('')}</details>`)).join('');if(!s.savedSummaries.length)body+=card('Archivio',empty);
       }else if(panel==='recurring'){
-        const total=s.recurringExpenses.reduce((a,r)=>a+r.amount*(r.frequency==='yearly'?1:12),0);
-        body=card('Spese ricorrenti',`<p>Scadenzario di rate e abbonamenti. Non genera movimenti automaticamente.</p><div class="drawer-grid">${v40Metric('Costo annuo stimato',total)}${v40Metric('Media mensile',total/12)}</div>${v41RecurringOverview(s.recurringExpenses)}`)+card('Nuova ricorrenza',`<details id="v41RecurringEditor"><summary>Aggiungi una spesa ricorrente</summary><div id="v41RecurringFormHost">${v41RecurringForm()}</div></details>`)+s.recurringExpenses.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{const due=v41Due(r);return card(escapeHtml(r.name),`<div class="v40-row"><div><strong>${fmt.format(r.amount)} · ${r.frequency==='monthly'?'mese':'anno'}</strong><small>Scadenza: ${escapeHtml(formatDate(toDate(r.date)))}</small></div><span class="v41-due ${due.kind}">${due.label}</span></div><div class="v41-rec-actions"><button class="secondary" type="button" data-v41-edit="${escapeHtml(r.id)}">Modifica</button>${remove('recurringExpenses',r.id)}</div><button class="secondary v41-next" type="button" data-v40-next="${escapeHtml(r.id)}">Sposta alla prossima scadenza <small>${formatDate(toDate(v41NextDate(r)))}</small></button>`);}).join('');if(!s.recurringExpenses.length)body+=card('Scadenze',empty);
+        const total=v44Forecast(s.recurringExpenses,364).total;
+        body=card('Spese ricorrenti',`<p>Scadenzario automatico di rate e abbonamenti. Costo stimato nei prossimi 365 giorni. Non registra pagamenti automaticamente.</p><div class="drawer-grid">${v40Metric('Costo annuo stimato',total,'annual-expense')}${v40Metric('Media mensile',total/12)}</div>${v41RecurringOverview(s.recurringExpenses)}`)+card('Nuova ricorrenza',`<details id="v41RecurringEditor"><summary>Aggiungi una spesa ricorrente</summary><div id="v41RecurringFormHost">${v41RecurringForm()}</div></details>`)+s.recurringExpenses.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{const due=v41Due(r);return card(escapeHtml(r.name),`<div class="v40-row"><div><strong>${fmt.format(r.amount)} · ${r.frequency==='monthly'?'mese':'anno'}</strong><small>${v44HasNext(r)?'Scadenza: '+escapeHtml(formatDate(toDate(r.date))):'Nessuna altra rata prevista'}</small><small>${r.endDate?'Fine: '+escapeHtml(formatDate(toDate(r.endDate))):'Senza data di fine'}</small></div><span class="v41-due ${due.kind}">${due.label}</span></div><div class="v41-rec-actions"><button class="secondary" type="button" data-v41-edit="${escapeHtml(r.id)}">Modifica</button>${remove('recurringExpenses',r.id)}</div>`);}).join('');if(!s.recurringExpenses.length)body+=card('Scadenze',empty);
 
       }else{
-        const goal=Number(s.savingsTarget)||0,t=totals();body=card('Obiettivo del mese',`<p>${escapeHtml(currentPeriod().label)} · saldo rispetto al target impostato nelle Impostazioni.</p><div class="drawer-grid">${v40Metric('Target',goal)}${v40Metric('Saldo',t.saldo)}</div><div class="v40-track v40-sensitive"><i style="width:${goal>0?Math.max(0,Math.min(100,t.saldo/goal*100)):0}%"></i></div>`)+card('Obiettivi personali',`<p>Traguardi con importi aggiornati manualmente, indipendenti dal saldo contabile.</p><form id="v40GoalForm"><label>Nome<input name="name" required maxlength="100" placeholder="Es. Vacanza"></label><label>Obiettivo (€)<input name="target" type="number" min="0.01" max="100000000" step="0.01" required></label><label>Già accantonato (€)<input name="saved" type="number" min="0" max="100000000" step="0.01" required value="0"></label><button class="primary" type="submit">Crea obiettivo</button></form>`)+s.personalGoals.map(r=>card(escapeHtml(r.name),`<div class="v40-row"><div class="v40-sensitive"><strong>${fmt.format(r.saved)} / ${fmt.format(r.target)}</strong><small>${r.saved>=r.target?'Obiettivo raggiunto':'Mancano '+fmt.format(r.target-r.saved)}</small></div>${remove('personalGoals',r.id)}</div><div class="v40-track v40-sensitive"><i style="width:${Math.min(100,r.saved/r.target*100)}%"></i></div><form data-v40-goal="${escapeHtml(r.id)}"><label>Totale accantonato (€)<input name="saved" type="number" min="0" max="100000000" step="0.01" required value="${r.saved}"></label><button class="secondary" type="submit">Aggiorna</button></form>`)).join('');
+        const goal=Number(s.savingsTarget)||0,t=totals();body=card('Obiettivo del mese',`<p>${escapeHtml(currentPeriod().label)} · saldo rispetto al target impostato nelle Impostazioni.</p><div class="drawer-grid">${v40Metric('Target',goal,'goal-target')}${v40Metric('Saldo',t.saldo,Math.round(t.saldo*100)>=Math.round(goal*100)?'annual-income':'annual-expense')}</div><div class="v40-track v40-sensitive"><i style="width:${goal>0?Math.max(0,Math.min(100,t.saldo/goal*100)):0}%"></i></div>`)+card('Obiettivi personali',`<p>Traguardi con importi aggiornati manualmente, indipendenti dal saldo contabile.</p><form id="v40GoalForm"><label>Nome<input name="name" required maxlength="100" placeholder="Es. Vacanza"></label><label>Obiettivo (€)<input name="target" type="number" min="0.01" max="100000000" step="0.01" required></label><label>Già accantonato (€)<input name="saved" type="number" min="0" max="100000000" step="0.01" required value="0"></label><button class="primary" type="submit">Crea obiettivo</button></form>`)+s.personalGoals.map(r=>card(escapeHtml(r.name),`<div class="v40-row"><div class="v40-sensitive"><strong>${fmt.format(r.saved)} / ${fmt.format(r.target)}</strong><small>${r.saved>=r.target?'Obiettivo raggiunto':'Mancano '+fmt.format(r.target-r.saved)}</small></div>${remove('personalGoals',r.id)}</div><div class="v40-track v40-sensitive"><i style="width:${Math.min(100,r.saved/r.target*100)}%"></i></div><form data-v40-goal="${escapeHtml(r.id)}"><label>Totale accantonato (€)<input name="saved" type="number" min="0" max="100000000" step="0.01" required value="${r.saved}"></label><button class="secondary" type="submit">Aggiorna</button></form>`)).join('');
       }
       box.innerHTML='<div class="v40-panel">'+body+'</div>';
     }
     function v40SaveSelected(){const items=selectedExpenseMovements().map(m=>({id:m.id,desc:m.desc,category:m.category,date:m.date,amount:m.amount}));if(!items.length)return;showAppPopup('Assegna un nome a questo riepilogo.');document.getElementById('messageModalTitle').textContent='Salva riepilogo';const input=document.createElement('input');input.id='v40SummaryName';input.className='input';input.placeholder='Es. Viaggio Vienna';input.maxLength=100;input.setAttribute('aria-label','Nome riepilogo');document.getElementById('messageModalText').after(input);document.getElementById('messageModalCancel').hidden=false;document.getElementById('messageModalOk').textContent='Salva';pendingAppConfirmation=accepted=>{const name=input.value.trim();input.remove();if(!accepted)return;if(!name){showAppPopup('Inserisci un nome per il riepilogo.');return;}state.settings.savedSummaries.push({id:uid(),name,createdAt:new Date().toISOString(),items});saveState();movementSelectionMode=false;selectedExpenseIds.clear();renderMovements();showToast('Riepilogo salvato nel Menu rapido');};}
     function v40Integrity(){const problems=[];const ids=new Set(),cats=new Set(state.categories.map(c=>c.type+'|'+c.name));for(const m of state.movements){if(ids.has(m.id))problems.push('ID movimento duplicato');ids.add(m.id);if(!Number.isFinite(Number(m.amount))||Number(m.amount)<0)problems.push('Importo non valido');if(!cats.has(m.type+'|'+m.category))problems.push('Categoria non associata');if(!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||!Number.isFinite(Date.parse(m.date))||dateKey(toDate(m.date))!==m.date)problems.push('Data non valida');}return [...new Set(problems)];}
-    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v41');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
+    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v44');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
 
     let state = loadState();
     let activeTab = 'home';
@@ -2338,7 +2375,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     let scrollTimer = null;
 
     function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
-    function defaultSettings(){return {savingsTarget:250,savingsGoalNotificationEnabled:false,lastSavingsGoalPeriod:'',lastMonthlyBackupPromptPeriod:'',seasonalProfile:'',customBudgetProfiles:[],notificationsEnabled:true,notificationThreshold:80,themeMode:'legacy',glassMode:'clear',motionMode:'standard',privacyAmounts:false,palette:'glacier',hideHomeBalance:false,lastBackupAt:'',backupReminder:'monthly',lastBackupPromptAt:'',savedSummaries:[],recurringExpenses:[],personalGoals:[]}}
+    function defaultSettings(){return {savingsTarget:250,savingsGoalNotificationEnabled:false,lastSavingsGoalPeriod:'',lastMonthlyBackupPromptPeriod:'',seasonalProfile:'',customBudgetProfiles:[],notificationsEnabled:true,notificationThreshold:80,themeMode:'legacy',glassMode:'clear',motionMode:'standard',privacyAmounts:false,palette:'glacier',hideHomeBalance:false,lastBackupAt:'',backupReminder:'monthly',lastBackupPromptAt:'',savedSummaries:[],recurringExpenses:[],expiredRecurringNotices:[],personalGoals:[]}}
     function normalizeImportedSettings(imported){
       const importedSettings = imported.settings || imported.impostazioni || {};
       const merged = {...defaultSettings(), ...importedSettings};
@@ -2376,6 +2413,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     function closeAppPopup(accepted=false){
       const modal=document.getElementById('messageModal');
       modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+      if(v44NoticeShown&&document.getElementById('messageModalText').textContent===v44NoticeShown.msg&&accepted===true){const seen=new Set(v44NoticeShown.rows.map(r=>r.id+'|'+r.endDate));state.settings.expiredRecurringNotices=state.settings.expiredRecurringNotices.filter(r=>!seen.has(r.id+'|'+r.endDate));saveState();}v44NoticeShown=null;
       const resolve=pendingAppConfirmation;pendingAppConfirmation=null;
       if(resolve)resolve(accepted===true);
     }
@@ -2781,7 +2819,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
       btn.textContent=hidden?'Nascondi':'Mostra';
     }
     function renderDrawerContent(panel='quick'){
-      document.getElementById('sideMenu').dataset.panel=panel; setDrawerActive(panel); const box=document.getElementById('drawerContent'); const p=currentPeriod(); const t=totals(); const rows=budgetRows();
+      if(panel==='recurring')v44RefreshRecurring();document.getElementById('sideMenu').dataset.panel=panel; setDrawerActive(panel); const box=document.getElementById('drawerContent'); const p=currentPeriod(); const t=totals(); const rows=budgetRows();
       if(['annual','summaries','recurring','goals'].includes(panel)){renderV40Panel(panel,box);return;}
       if(panel==='quick'){
         box.innerHTML=`<div class="drawer-card"><h3>Riepilogo Rapido</h3><p>${p.label} · ${p.range}</p><div class="drawer-grid" style="margin-top:12px"><div class="drawer-metric"><span>Entrate</span><b class="greenText">${fmt.format(t.entrate)}</b></div><div class="drawer-metric"><span>Uscite</span><b class="redText">${fmt.format(t.uscite)}</b></div><div class="drawer-metric"><span>Saldo</span><b class="${t.saldo>=0?'saldoPositiveText':'saldoNegativeText'}">${fmt.format(t.saldo)}</b></div><div class="drawer-metric"><span>Target risparmio</span><b>${fmt.format(Number(state.settings.savingsTarget)||0)}</b></div></div></div>`;
@@ -3072,7 +3110,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     function activeCategories(type){return state.categories.filter(c=>c.type===type).sort(byAlpha)}
 
     function renderAll(){
-      renderPeriod(); renderCategorySelects(); renderDashboard(); renderMovements(); renderBudget(); renderCategories();
+      v44RefreshRecurring();renderPeriod(); renderCategorySelects(); renderDashboard(); renderMovements(); renderBudget(); renderCategories();
       syncActiveTabUI(); if(activeTab==='menu')renderDrawerContent(document.getElementById('sideMenu').dataset.panel||'quick');
       if(activeTab==='analysis') setTimeout(drawCharts,60);
     }
@@ -3118,7 +3156,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
       if(risk)push('◎',risk.name+(risk.out?' fuori budget':' vicino al limite'),state.settings.hideHomeBalance?'Controlla il budget in Analisi.':`${nf.format(risk.pct)}% del budget assegnato utilizzato.`, 'warn');
       else if(rows.length)push('✓','Budget sotto controllo','Nessuna categoria con budget assegnato ha raggiunto l’80%.','good');
       const ms=expenses(p,cutoff),spent=sum(ms),income=sum(state.movements.filter(m=>m.type==='entrata'&&inPeriod(m,p)&&toDate(m.date)<=cutoff));
-      if(current){let due=0,count=0,late=0;for(const r of state.settings.recurringExpenses||[]){const d=v41Days(r.date,dateKey(today));if(d<0)late++;else if(d<=7){due+=Number(r.amount)||0;count++;}}push('🗓️','Prossime scadenze',count?`${count} scadenze entro 7 giorni: ${fmt.format(due)}.${late?' '+late+' arretrate.':''}`:late?`${late} scadenze arretrate. Nessuna in arrivo entro 7 giorni.`:'Nessuna scadenza registrata entro 7 giorni.');
+      if(current){let due=0,count=0,late=0;for(const r of state.settings.recurringExpenses||[]){if(!v44HasNext(r))continue;const d=v41Days(r.date,dateKey(today));if(d<0)late++;else if(d<=7){due+=Number(r.amount)||0;count++;}}push('🗓️','Prossime scadenze',count?`${count} scadenze entro 7 giorni: ${fmt.format(due)}.${late?' '+late+' arretrate.':''}`:late?`${late} scadenze arretrate. Nessuna in arrivo entro 7 giorni.`:'Nessuna scadenza registrata entro 7 giorni.');
         if(!state.settings.hideHomeBalance&&income>0&&ms.length&&elapsed>=7){const projected=income-spent/elapsed*duration;push('◉',projected>=0?'Risparmio previsto':'Disavanzo previsto',`${fmt.format(Math.abs(projected))} a fine periodo, ipotizzando entrate già registrate e ritmo di spesa costante.`,projected>=0?'good':'warn');}}
       const history=[2,1,0].map(i=>{const d=new Date(p.labelYear,p.labelMonth-i-(closed?0:1),1);return periodForLabel(d.getFullYear(),d.getMonth())});const hs=history.map(q=>movementsForPeriod(q).filter(m=>m.type==='uscita'));
       if(hs.every(x=>x.length)){const trend=state.categories.filter(c=>c.type==='uscita').map(c=>({name:c.name,v:hs.map(x=>sum(x.filter(m=>m.category===c.name)))})).filter(x=>x.v[0]>0&&x.v[0]<x.v[1]&&x.v[1]<x.v[2]).sort((a,b)=>(b.v[2]-b.v[0])-(a.v[2]-a.v[0]))[0];if(trend)push('↗','Tendenza: '+trend.name,`Spesa in crescita nei tre ultimi periodi conclusi (${fmt.format(trend.v[0])} → ${fmt.format(trend.v[2])}).`,'warn');}
@@ -3411,7 +3449,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
         }
       });
       document.querySelectorAll('.nav-item,.nav-home-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===(safeTab==='categories'?'analysis':safeTab)));
-      document.body.dataset.activeTab=safeTab; if(safeTab==='menu'&&!document.getElementById('drawerContent').innerHTML)renderDrawerContent('quick');
+      document.body.dataset.activeTab=safeTab;document.getElementById('navAdd').setAttribute('aria-expanded',String(safeTab==='home'&&document.getElementById('entryModal').classList.contains('expanded'))); if(safeTab==='menu'&&!document.getElementById('drawerContent').innerHTML)renderDrawerContent('quick');
       document.getElementById('screenTitle').textContent={home:'Home',movements:'Movimenti',analysis:'Analisi',categories:'Categorie',menu:'Menu rapido'}[safeTab];
       document.querySelectorAll('.nav-item,.nav-home-btn').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===(safeTab==='categories'?'analysis':safeTab)?'page':'false')); 
       updateNavPreview(null);
@@ -3784,12 +3822,28 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     function csv(rows){const header=['data','descrizione','tipo','categoria','importo'];const lines=[header.join(';')];rows.forEach(m=>lines.push([m.date,m.desc,m.type,m.category,String(m.amount).replace('.',',')].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')));return lines.join('\n')}
 
     function updateEntryVisual(){const type=document.getElementById('mType').value;document.querySelectorAll('[data-entry-type]').forEach(b=>{b.classList.toggle('active',b.dataset.entryType===type);b.setAttribute('aria-pressed',String(b.dataset.entryType===type))});}
-    function openEntry(){const modal=document.getElementById('entryModal');document.body.classList.remove('movements-scroll-locked');document.getElementById('entryTitle').textContent=document.getElementById('editId').value?'Modifica Movimento':'Nuovo Movimento';updateEntryVisual();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.querySelector('#entryModal .entry-scroll').scrollTop=0;queueEntryViewport();}
-    function closeEntry(){const modal=document.getElementById('entryModal');if(modal.contains(document.activeElement))document.activeElement.blur();modal.classList.remove('open','keyboard-open');modal.setAttribute('aria-hidden','true');syncMovementScrollLock();}
-    function cancelEntry(){document.getElementById('cancelEdit').click();resetHomeDefaults(true);closeEntry();}
-    document.getElementById('navAdd').addEventListener('click',openEntry);
+    let inlineReturnTab=null, inlineCloseTimer=0;
+    function openEntry(){
+      const panel=document.getElementById('entryModal'), editing=!!document.getElementById('editId').value;
+      clearTimeout(inlineCloseTimer);panel.classList.remove('closing');
+      if(activeTab!=='home'){inlineReturnTab=editing?activeTab:null;setTab('home',false);window.scrollTo(0,0);}
+      panel.classList.add('expanded');panel.setAttribute('aria-hidden','false');panel.inert=false;
+      document.getElementById('navAdd').setAttribute('aria-expanded','true');
+      document.getElementById('entryTitle').textContent=editing?'Modifica Movimento':'Nuovo Movimento';updateEntryVisual();
+      requestAnimationFrame(()=>{if(panel.classList.contains('expanded')&&activeTab==='home')panel.scrollIntoView({block:'start',behavior:v40ReducedMotion()?'auto':'smooth'});});
+    }
+    function closeEntry(){
+      const panel=document.getElementById('entryModal'),wasOpen=panel.classList.contains('expanded');
+      if(panel.contains(document.activeElement))document.activeElement.blur();
+      panel.setAttribute('aria-hidden','true');panel.inert=true;
+      document.getElementById('navAdd').setAttribute('aria-expanded','false');
+      if(wasOpen){panel.classList.remove('expanded');panel.classList.add('closing');clearTimeout(inlineCloseTimer);inlineCloseTimer=setTimeout(()=>panel.classList.remove('closing'),v40ReducedMotion()?0:180);}
+      const back=inlineReturnTab;inlineReturnTab=null;if(back&&activeTab==='home')setTab(back);else if(wasOpen&&activeTab==='home')window.scrollTo({top:0,behavior:v40ReducedMotion()?'auto':'smooth'});syncMovementScrollLock();
+    }
+    function cancelEntry(){document.getElementById('cancelEdit').click();}
+    document.getElementById('navAdd').addEventListener('click',()=>{if(activeTab==='home'&&document.getElementById('entryModal').classList.contains('expanded'))cancelEntry();else openEntry();});
     document.getElementById('entryClose').addEventListener('click',cancelEntry);
-    document.getElementById('entryModal').addEventListener('click',e=>{if(e.target.id==='entryModal')cancelEntry()});
+    document.getElementById('entryModal').inert=true;
     document.querySelectorAll('[data-entry-type]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('mType').value=b.dataset.entryType;renderCategorySelects();updateEntryVisual()}));
     document.getElementById('mCategory').addEventListener('change',updateEntryVisual);
     document.getElementById('homeBudgetLink').addEventListener('click',()=>setTab('analysis'));
@@ -4100,21 +4154,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
       const h=Math.round(v?.height||window.innerHeight), top=Math.max(0,Math.round(v?.offsetTop||0));
       const root=document.documentElement;
       root.style.setProperty('--dialog-height',h+'px');root.style.setProperty('--dialog-top',top+'px');
-      const modal=document.getElementById('entryModal'), scroll=modal.querySelector('.entry-scroll');
-      const focus=document.activeElement;
-      const editing=modal.contains(focus)&&focus.matches('input:not([type=hidden]),textarea,select');
-      const open=modal.classList.contains('open');
-      if(!open&&!editing)entryNormalHeight=h;
-      if(open&&!editing&&h>entryNormalHeight)entryNormalHeight=h;
-      const keyboard=open&&(Math.max(entryNormalHeight,window.innerHeight,root.clientHeight)-h>100);
-      modal.style.setProperty('--entry-vh',h+'px');modal.style.setProperty('--entry-offset',top+'px');
-      modal.classList.toggle('keyboard-open',keyboard);
-      // Scroll only the form, never the outer page. Do not fight the user's own scrolling.
-      if(keyboard&&editing&&scroll.contains(focus)){
-        const box=scroll.getBoundingClientRect(), field=focus.getBoundingClientRect();
-        if(field.bottom>box.bottom-8)scroll.scrollTop+=field.bottom-box.bottom+8;
-        else if(field.top<box.top+8)scroll.scrollTop+=field.top-box.top-8;
-      }
+      // Il modulo è nel flusso della Home: lo scroll nativo gestisce la tastiera.
     }
     function queueEntryViewport(){if(!entryViewportFrame)entryViewportFrame=requestAnimationFrame(updateDialogViewport);}
     window.addEventListener('resize',queueEntryViewport,{passive:true});
@@ -4129,12 +4169,12 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     document.getElementById('settingsBack').addEventListener('click',closeSettings);
     const settingsCloseBtn=document.getElementById('settingsClose');if(settingsCloseBtn)settingsCloseBtn.addEventListener('click',closeSettings);
     settingsModal.addEventListener('click',e=>{if(e.target===settingsModal)closeSettings()});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('entryModal').classList.contains('open'))cancelEntry();closeSettings();closeAppPopup();closeCategoryReplaceModal();closePdfExportModal();closeWipeAllModal();closeMonthlyBackupReminder(true)}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('entryModal').classList.contains('expanded')&&activeTab==='home')cancelEntry();closeSettings();closeAppPopup();closeCategoryReplaceModal();closePdfExportModal();closeWipeAllModal();closeMonthlyBackupReminder(true)}});
 
     let monthSlideAnimation=null;
     function changeDisplayedMonth(direction){
       const p=currentPeriod();const d=new Date(p.labelYear,p.labelMonth+direction,15);
-      state.periodDate=dateKey(d);state.selectedDate=todayKey();saveState();renderAll();resetHomeDefaults(true);
+      const draft=document.getElementById('entryModal').classList.contains('expanded');state.periodDate=dateKey(d);if(!draft)state.selectedDate=todayKey();saveState();renderAll();if(!draft)resetHomeDefaults(true);
       const pill=document.querySelector('.period-pill');
       if(monthSlideAnimation)monthSlideAnimation.cancel();
       if(!v40ReducedMotion() && pill.animate){
@@ -4162,7 +4202,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     document.getElementById('cancelWipeAll').addEventListener('click',closeWipeAllModal);
     document.getElementById('confirmWipeAll').addEventListener('click',confirmWipeAll);
     document.getElementById('importBtn').addEventListener('click',()=>document.getElementById('importFile').click());
-    document.getElementById('importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);state=normalizeImportedBackup(parsed);movementSelectionMode=false;selectedExpenseIds.clear();activeTab=state.activeTab||'home';applyTheme(state.theme);saveState();renderAll();syncSettingsControls();setTab(activeTab,false);showAppPopup(`Backup importato correttamente. Personalizzazioni, impostazioni, movimenti e categorie sono stati ripristinati. Movimenti importati: ${state.movements.length}. Categorie importate: ${state.categories.length}.`)}catch(err){showAppPopup('Backup non valido o non compatibile. Controlla che sia un file JSON esportato dall’app precedente.')}finally{e.target.value=''}};reader.readAsText(file)});
+    document.getElementById('importFile').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);state=normalizeImportedBackup(parsed);inlineReturnTab=null;closeEntry();document.getElementById('movementForm').reset();document.getElementById('movementForm').classList.remove('editing');document.getElementById('editId').value='';document.getElementById('saveMovement').textContent='+ Aggiungi movimento';document.getElementById('cancelEdit').style.display='none';document.getElementById('modePill').textContent='Nuovo';resetHomeDefaults(true);movementSelectionMode=false;selectedExpenseIds.clear();activeTab=state.activeTab||'home';applyTheme(state.theme);saveState();renderAll();syncSettingsControls();setTab(activeTab,false);showAppPopup(`Backup importato correttamente. Personalizzazioni, impostazioni, movimenti e categorie sono stati ripristinati. Movimenti importati: ${state.movements.length}. Categorie importate: ${state.categories.length}.`)}catch(err){showAppPopup('Backup non valido o non compatibile. Controlla che sia un file JSON esportato dall’app precedente.')}finally{e.target.value=''}};reader.readAsText(file)});
     let chartResizeTimer=null;
     window.addEventListener('resize',()=>{
       clearTimeout(chartResizeTimer);
@@ -4177,9 +4217,9 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     document.getElementById('v40Integrity').addEventListener('click',()=>{const p=v40Integrity();showAppPopup(p.length?'Controllo: '+p.join('; ')+'. Nessun dato modificato.':`Nessuna anomalia rilevata nei controlli di date, importi, ID e categorie. ${state.movements.length} movimenti, ${state.categories.length} categorie.`);});
     document.getElementById('v40Offline').addEventListener('click',v40OfflineCheck);
     const v40Drawer=document.getElementById('drawerContent');
-    v40Drawer.addEventListener('change',e=>{if(e.target.id==='v40AnnualYear'){v40Drawer.dataset.annualYear=e.target.value;renderDrawerContent('annual');}});
-    v40Drawer.addEventListener('submit',e=>{const f=e.target;if(!f.matches('#v40RecurringForm,#v40GoalForm,[data-v40-goal]'))return;e.preventDefault();const d=Object.fromEntries(new FormData(f));const name=String(d.name||'').trim();const cents=n=>Math.round(Number(n)*100)/100;let panel;if(f.id==='v40RecurringForm'){if(!name||!(cents(d.amount)>0)||!d.date)return;const existing=state.settings.recurringExpenses.find(r=>r.id===f.dataset.editId);const record={id:existing?.id||uid(),name,amount:cents(d.amount),frequency:d.frequency,date:d.date,anchorDay:existing&&existing.date===d.date?existing.anchorDay:toDate(d.date).getDate()};if(existing)Object.assign(existing,record);else state.settings.recurringExpenses.push(record);panel='recurring';}else if(f.id==='v40GoalForm'){if(!name||!(cents(d.target)>0)||!(cents(d.saved)>=0))return;state.settings.personalGoals.push({id:uid(),name,target:cents(d.target),saved:cents(d.saved)});panel='goals';}else{const r=state.settings.personalGoals.find(x=>x.id===f.dataset.v40Goal);if(!r||!(cents(d.saved)>=0))return;r.saved=cents(d.saved);panel='goals';}saveState();renderDrawerContent(panel);showToast('Salvato');});
-    v40Drawer.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v41Month!==undefined){const i=Number(b.dataset.v41Month),year=Number(b.dataset.v41Year);v40Drawer.querySelectorAll('[data-v41-month]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});document.getElementById('v41AnnualDetail').innerHTML=v41AnnualDetail(v40Annual(year),year,i);return;}if(b.dataset.v41Edit){const r=state.settings.recurringExpenses.find(x=>x.id===b.dataset.v41Edit);if(!r)return;document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm(r);const editor=document.getElementById('v41RecurringEditor');editor.open=true;editor.scrollIntoView({block:'nearest'});return;}if(b.hasAttribute('data-v41-cancel-edit')){document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm();return;}if(b.dataset.v40Remove){const k=b.dataset.v40Remove;if(!['savedSummaries','recurringExpenses','personalGoals'].includes(k))return;if(!await confirmInApp('Eliminare questo elemento? I movimenti contabili rimangono invariati.'))return;state.settings[k]=state.settings[k].filter(x=>x.id!==b.dataset.id);saveState();renderDrawerContent({savedSummaries:'summaries',recurringExpenses:'recurring',personalGoals:'goals'}[k]);}else if(b.dataset.v40Next){const r=state.settings.recurringExpenses.find(x=>x.id===b.dataset.v40Next);if(!r)return;r.date=v41NextDate(r);saveState();renderDrawerContent('recurring');}});
+    v40Drawer.addEventListener('change',e=>{if(e.target.name==='duration'&&e.target.closest('#v40RecurringForm')){const field=e.target.form.querySelector('.recurring-end-field');field.hidden=e.target.value!=='fixed';field.querySelector('input').required=!field.hidden;}if(e.target.id==='v40AnnualYear'){v40Drawer.dataset.annualYear=e.target.value;renderDrawerContent('annual');}});
+    v40Drawer.addEventListener('submit',e=>{const f=e.target;if(!f.matches('#v40RecurringForm,#v40GoalForm,[data-v40-goal]'))return;e.preventDefault();const d=Object.fromEntries(new FormData(f));const name=String(d.name||'').trim();const cents=n=>Math.round(Number(n)*100)/100;let panel;if(f.id==='v40RecurringForm'){if(!name||!(cents(d.amount)>0)||!v44ValidDate(d.date))return;const endDate=d.duration==='fixed'?d.endDate:'';if(d.duration==='fixed'&&(!v44ValidDate(endDate)||endDate<todayKey())){showAppPopup('Seleziona una data di fine non precedente a oggi.');return;}const existing=state.settings.recurringExpenses.find(r=>r.id===f.dataset.editId);const record={id:existing?.id||uid(),name,amount:cents(d.amount),frequency:d.frequency,date:d.date,endDate,anchorDay:existing&&existing.date===d.date?existing.anchorDay:toDate(d.date).getDate()};if(endDate&&endDate<d.date&&(!existing||existing.date!==d.date)){showAppPopup('La data di fine non può precedere la prima scadenza.');return;}if(existing)Object.assign(existing,record);else state.settings.recurringExpenses.push(record);v44RefreshRecurring();renderDashboard();panel='recurring';}else if(f.id==='v40GoalForm'){if(!name||!(cents(d.target)>0)||!(cents(d.saved)>=0))return;state.settings.personalGoals.push({id:uid(),name,target:cents(d.target),saved:cents(d.saved)});panel='goals';}else{const r=state.settings.personalGoals.find(x=>x.id===f.dataset.v40Goal);if(!r||!(cents(d.saved)>=0))return;r.saved=cents(d.saved);panel='goals';}saveState();renderDrawerContent(panel);showToast('Salvato');});
+    v40Drawer.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v41Month!==undefined){const i=Number(b.dataset.v41Month),year=Number(b.dataset.v41Year);v40Drawer.querySelectorAll('[data-v41-month]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});document.getElementById('v41AnnualDetail').innerHTML=v41AnnualDetail(v40Annual(year),year,i);return;}if(b.dataset.v41Edit){const r=state.settings.recurringExpenses.find(x=>x.id===b.dataset.v41Edit);if(!r)return;document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm(r);const editor=document.getElementById('v41RecurringEditor');editor.open=true;editor.scrollIntoView({block:'nearest'});return;}if(b.hasAttribute('data-v41-cancel-edit')){document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm();return;}if(b.dataset.v40Remove){const k=b.dataset.v40Remove;if(!['savedSummaries','recurringExpenses','personalGoals'].includes(k))return;if(!await confirmInApp('Eliminare questo elemento? I movimenti contabili rimangono invariati.'))return;state.settings[k]=state.settings[k].filter(x=>x.id!==b.dataset.id);saveState();renderDrawerContent({savedSummaries:'summaries',recurringExpenses:'recurring',personalGoals:'goals'}[k]);}});
 
     let v40HeaderScrolled=false;function syncV40Header(){const next=(window.scrollY||0)>8;if(next!==v40HeaderScrolled){v40HeaderScrolled=next;document.body.classList.toggle('header-scrolled',next);}}window.addEventListener('scroll',syncV40Header,{passive:true});window.addEventListener('pageshow',syncV40Header);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMonthlyBackupReminder();});syncV40Header();
     // All'apertura dell'app porta sempre il riferimento alla data odierna.
@@ -4197,6 +4237,7 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
     saveState();
     setTab('home',false);
     checkMonthlyBackupReminder();
+    window.addEventListener('pageshow',v44RecurringTick);window.addEventListener('focus',v44RecurringTick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)v44RecurringTick();});setInterval(v44RecurringTick,15000);setTimeout(v44RecurringTick,1000);
     /* PIN rimosso */
   </script>
 
@@ -4214,8 +4255,8 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
           navigator.serviceWorker.addEventListener('controllerchange', () => {
             if (firstControlReloaded) return;
             firstControlReloaded = true;
-            if (!sessionStorage.getItem('tracciatore-spese-revamp-first-control-v4.3')) {
-              sessionStorage.setItem('tracciatore-spese-revamp-first-control-v4.3', '1');
+            if (!sessionStorage.getItem('tracciatore-spese-revamp-first-control-v4.4')) {
+              sessionStorage.setItem('tracciatore-spese-revamp-first-control-v4.4', '1');
               location.reload();
             }
           });
@@ -4229,8 +4270,8 @@ body.rev3[data-glass="clear"] #bottomNav.rev3-nav .nav-drag-lens{background:radi
           if(navigator.onLine) await registration.update().catch(()=>{});
           await navigator.serviceWorker.ready;
 
-          if (!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v43')) {
-            localStorage.setItem('tracciatore-spese-revamp-offline-ready-v43', '1');
+          if (!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v44')) {
+            localStorage.setItem('tracciatore-spese-revamp-offline-ready-v44', '1');
             if (typeof showToast === 'function') showToast('App pronta anche senza connessione');
           }
         } catch (error) {
