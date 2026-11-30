@@ -1890,6 +1890,15 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
 @media(prefers-reduced-motion:reduce){body.rev3 #home #entryModal #movementEntry{animation:none!important;}body.rev3 #navAdd svg{transition:none!important;}}
 </style>
 
+<style id="v45-refinements">
+body.rev3 #infoStrip .v45-edit-date{flex:0 0 44px;width:44px;height:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--blue);padding:0;box-shadow:none;-webkit-tap-highlight-color:transparent;}
+body.rev3 #infoStrip .v45-manual-note{display:block;color:var(--muted);font-size:11px;margin-top:3px;}
+body.rev3 #pdfExportModal,body.rev3 #v45DecemberModal{z-index:180!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+body.rev3 #v45DecemberForm{display:grid;gap:10px;min-width:0;}
+body.rev3 #v45DecemberForm input,body.rev3 #pdfExportModal select{width:100%;min-width:0;max-width:100%;font-size:16px;box-sizing:border-box;min-height:44px;}
+body.rev3 #pdfExportModal .field{display:grid;gap:8px;min-width:0;}
+body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;}
+</style>
 </head>
 <body data-app-version="4.4" class="rev3">
   <div id="revampBackdrop" aria-hidden="true"></div>
@@ -1924,7 +1933,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
             <div class="card-title"><div><h2 id="entryTitle">Nuovo Movimento</h2></div><button class="icon-btn" type="button" id="entryClose" aria-label="Chiudi inserimento">×</button></div><div class="entry-scroll"><span class="pill blue" id="modePill">Nuovo</span><div class="entry-types" aria-label="Tipo movimento"><button type="button" data-entry-type="uscita">↘ Uscita</button><button type="button" data-entry-type="entrata">↗ Entrata</button></div>
             <form id="movementForm">
               <input type="hidden" id="editId" />
-              <div class="fields"><div class="field inline-amount"><label for="mAmount">Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0,00 €" required /></div><div class="field"><label for="mDesc">Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Es. Stipendio, Spesa coop..." /></div></div>
+              <div class="fields"><div class="field inline-amount"><label for="mAmount">Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0.00 €" required /></div><div class="field"><label for="mDesc">Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Es. Stipendio, Spesa coop..." /></div></div>
               <div class="fields bottom">
                 <div class="field entry-native-type"><label>Tipo</label><select class="select" id="mType"><option value="uscita" selected>Uscita</option><option value="entrata">Entrata</option></select></div>
                 <div class="field">
@@ -1946,7 +1955,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
         <div class="analysis-grid">
           <article class="card chart-card">
             <div class="card-title"><h2>Uscite mensili</h2><span class="pill blue" id="lineChartBadge">Maggio 2026</span></div>
-            <div class="monthly-readout" aria-live="off"><div><span id="monthlyReadLabel">Periodo selezionato</span><strong id="monthlyReadValue">0,00 €</strong></div><span id="monthlyReadStatus" class="read-status"></span></div><div class="chart-wrap monthly-chart-wrap">
+            <div class="monthly-readout" aria-live="off"><div><span id="monthlyReadLabel">Periodo selezionato</span><strong id="monthlyReadValue">0.00 €</strong></div><span id="monthlyReadStatus" class="read-status"></span></div><div class="chart-wrap monthly-chart-wrap">
               <div id="monthlyGuide" class="monthly-guide" aria-hidden="true"></div>
               <canvas id="monthlyCanvas" aria-label="Grafico delle uscite degli ultimi sei mesi" role="img"></canvas>
               <div class="monthly-point-layer" id="monthlyPointLayer" aria-hidden="true"></div>
@@ -1993,7 +2002,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
             <div class="expense-selection-toolbar" id="expenseSelectionToolbar" hidden>
               <div class="expense-selection-copy">
                 <strong id="expenseSelectionCount">0 spese selezionate</strong>
-                <small id="expenseSelectionSum">Totale provvisorio: 0,00 €</small>
+                <small id="expenseSelectionSum">Totale provvisorio: 0.00 €</small>
               </div>
               <div class="expense-selection-actions">
                 <button class="expense-selection-cancel" id="expenseSelectionCancel" type="button">Annulla</button>
@@ -2220,17 +2229,33 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
   </div>
 
 
+  <div class="modal-backdrop" id="v45DecemberModal" aria-hidden="true">
+    <section class="settings-sheet card card-pad" role="dialog" aria-modal="true" aria-labelledby="v45DecemberTitle">
+      <h2 id="v45DecemberTitle">Periodo di dicembre</h2>
+      <p>Indica la data effettiva di accredito dello stipendio. Dicembre termina il giorno precedente e gennaio inizia alla data scelta.</p>
+      <form id="v45DecemberForm">
+        <div class="field"><label for="v45DecemberDate">Data di accredito</label><input class="input" type="date" id="v45DecemberDate" required></div>
+        <p id="v45DecemberPreview" aria-live="polite"></p>
+        <button type="submit" class="primary">Conferma</button>
+        <button type="button" class="secondary" id="v45DecemberReset">Ripristina data automatica</button>
+        <button type="button" class="secondary" id="v45DecemberCancel">Annulla</button>
+      </form>
+    </section>
+  </div>
   <div class="modal-backdrop" id="pdfExportModal" aria-hidden="true">
     <section class="settings-sheet card card-pad" role="dialog" aria-modal="true" aria-labelledby="pdfExportTitle">
       <div class="card-title">
         <div>
           <h2 id="pdfExportTitle">Esporta mese in PDF</h2>
-          <p class="settings-copy">Scegli quale mese finanziario completato vuoi esportare.</p>
+          <p class="settings-copy">Scegli l’anno e il mese finanziario da esportare, anche se il periodo è ancora in corso.</p>
         </div>
       </div>
       <div class="field">
-        <label>Mese da esportare</label>
+        <label for="pdfYearSelect">Anno</label>
+        <select class="replace-select" id="pdfYearSelect"></select>
+        <label for="pdfPeriodSelect">Mese da esportare</label>
         <select class="replace-select" id="pdfPeriodSelect"></select>
+        <p id="v45PdfRange" aria-live="polite"></p>
       </div>
       <div class="modal-actions">
         <button class="secondary" id="cancelPdfExport" type="button">Annulla</button>
@@ -2242,8 +2267,10 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
 
   <script>
     const STORAGE_KEY = 'tracciatoreSpeseRevamping_data_v2';
-    const fmt = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
-    const nf = new Intl.NumberFormat('it-IT',{maximumFractionDigits:2});
+    const v45Number=(options)=>{const f=new Intl.NumberFormat('en-US',options);return {format(value){return f.formatToParts(value).map(p=>p.type==='group'?'\u202f':p.value).join('')}}};
+    const v45Money=v45Number({minimumFractionDigits:2,maximumFractionDigits:2});
+    const fmt={format(value){return v45Money.format(value)+' €'}};
+    const nf=v45Number({maximumFractionDigits:2});
     const monthNames = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 
     function inferCategoryEmoji(name,type='uscita'){
@@ -2305,6 +2332,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       s.savedSummaries=clean(s.savedSummaries,x=>name(x.name)?{id:String(x.id||uid()),name:name(x.name),createdAt:String(x.createdAt||''),items:clean(x.items,m=>({id:String(m.id||uid()),desc:name(m.desc),category:name(m.category),date:String(m.date||''),amount:money(m.amount)}))}:null);
       s.recurringExpenses=clean(s.recurringExpenses,x=>name(x.name)&&money(x.amount)>0?{id:String(x.id||uid()),name:name(x.name),amount:money(x.amount),frequency:x.frequency==='yearly'?'yearly':'monthly',anchorDay:Math.min(31,Math.max(1,Number(x.anchorDay)||Number(String(x.date).slice(8,10))||1)),date:v44ValidDate(x.date)?x.date:dateKey(new Date()),endDate:v44ValidDate(x.endDate)?x.endDate:''}:null);
       s.expiredRecurringNotices=clean(s.expiredRecurringNotices,x=>name(x.name)&&v44ValidDate(x.endDate)?{id:String(x.id||uid()),name:name(x.name),endDate:x.endDate}:null);
+      s.decemberPaydays=v45NormalizeDecember(s.decemberPaydays);
       s.personalGoals=clean(s.personalGoals,x=>name(x.name)&&money(x.target)>0?{id:String(x.id||uid()),name:name(x.name),target:money(x.target),saved:money(x.saved)}:null);
       return s;
     }
@@ -2375,7 +2403,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
     let scrollTimer = null;
 
     function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
-    function defaultSettings(){return {savingsTarget:250,savingsGoalNotificationEnabled:false,lastSavingsGoalPeriod:'',lastMonthlyBackupPromptPeriod:'',seasonalProfile:'',customBudgetProfiles:[],notificationsEnabled:true,notificationThreshold:80,themeMode:'legacy',glassMode:'clear',motionMode:'standard',privacyAmounts:false,palette:'glacier',hideHomeBalance:false,lastBackupAt:'',backupReminder:'monthly',lastBackupPromptAt:'',savedSummaries:[],recurringExpenses:[],expiredRecurringNotices:[],personalGoals:[]}}
+    function defaultSettings(){return {savingsTarget:250,savingsGoalNotificationEnabled:false,lastSavingsGoalPeriod:'',lastMonthlyBackupPromptPeriod:'',seasonalProfile:'',customBudgetProfiles:[],notificationsEnabled:true,notificationThreshold:80,themeMode:'legacy',glassMode:'clear',motionMode:'standard',privacyAmounts:false,palette:'glacier',hideHomeBalance:false,lastBackupAt:'',backupReminder:'monthly',lastBackupPromptAt:'',savedSummaries:[],recurringExpenses:[],expiredRecurringNotices:[],personalGoals:[],decemberPaydays:{}}}
     function normalizeImportedSettings(imported){
       const importedSettings = imported.settings || imported.impostazioni || {};
       const merged = {...defaultSettings(), ...importedSettings};
@@ -2621,7 +2649,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
 <div class="page">
   <div class="hero">
     <h1>Report mensile - ${escapeReportHtml(p.label)}</h1>
-    <div class="sub">Periodo finanziario: ${escapeReportHtml(p.range)} · ${sameDate(p.start,currentPeriod().start)&&sameDate(p.end,currentPeriod().end)?'Periodo in corso':'Periodo concluso'} · Report generato da APP Tracking Spese</div>
+    <div class="sub">Periodo finanziario: ${escapeReportHtml(p.range)} · ${v45PeriodStatus(p)} · Report generato da APP Tracking Spese</div>
     <div class="meta">
       <div class="meta-box"><small>Movimenti registrati</small><b>${movements.length}</b></div>
       <div class="meta-box"><small>Inizio periodo</small><b>${escapeReportHtml(formatDate(p.start))}</b></div>
@@ -2774,23 +2802,23 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       else if(force) showAppPopup(`Nessuna categoria ha superato la soglia ${threshold}%.`);
     }
 
-    function completedPeriods(){
-      const map=new Map();
-      const addPeriod=p=>{const key=`${p.labelYear}-${p.labelMonth}`; if(!map.has(key)) map.set(key,p)};
-      addPeriod(currentPeriod());
-      state.movements.forEach(m=>addPeriod(getPeriod(toDate(m.date))));
-      return [...map.values()].sort((a,b)=>b.start-a.start);
-    }
+    function v45PeriodStatus(p){const today=toDate(todayKey());return today<p.start?'Periodo futuro':today>p.end?'Periodo concluso':'Periodo in corso';}
+    function v45PdfPeriod(){return periodForLabel(Number(document.getElementById('pdfYearSelect').value),Number(document.getElementById('pdfPeriodSelect').value));}
+    function v45UpdatePdfRange(){const p=v45PdfPeriod();document.getElementById('v45PdfRange').textContent=p.range+' · '+v45PeriodStatus(p);}
     function openPdfExportModal(){
-      const select=document.getElementById('pdfPeriodSelect');
-      const periods=completedPeriods();
-      const cp=currentPeriod();
-      select.innerHTML=periods.map((p,i)=>`<option value="${i}">${escapeHtml(p.label)}${sameDate(p.start,cp.start)&&sameDate(p.end,cp.end)?' · periodo in corso':''} · ${escapeHtml(p.range)}</option>`).join('');
-      select._periods=periods;
-      const modal=document.getElementById('pdfExportModal'); modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+      const cp=currentPeriod();const y=document.getElementById('pdfYearSelect'),m=document.getElementById('pdfPeriodSelect');
+      const years=[...new Set([cp.labelYear,getPeriod(new Date()).labelYear,...state.movements.filter(m=>v44ValidDate(m.date)).map(m=>getPeriod(toDate(m.date)).labelYear),...Object.keys(state.settings.decemberPaydays||{}).map(Number)])].sort((a,b)=>b-a);
+      y.innerHTML=years.map(v=>`<option value="${v}">${v}</option>`).join('');y.value=String(cp.labelYear);
+      m.innerHTML=monthNames.map((name,i)=>`<option value="${i}">${name}</option>`).join('');m.value=String(cp.labelMonth);
+      v45UpdatePdfRange();const modal=document.getElementById('pdfExportModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
     }
-    function closePdfExportModal(){const modal=document.getElementById('pdfExportModal'); modal.classList.remove('open'); modal.setAttribute('aria-hidden','true')}
-    function confirmPdfExport(){const select=document.getElementById('pdfPeriodSelect'); const p=(select._periods||[])[Number(select.value)||0]; closePdfExportModal(); exportCurrentPeriodPdf(p||currentPeriod())}
+    function closePdfExportModal(){const modal=document.getElementById('pdfExportModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+    function confirmPdfExport(){const p=v45PdfPeriod();closePdfExportModal();exportCurrentPeriodPdf(p);}
+    let v45DecemberYear=null;
+    function v45DecemberPreview(){const val=document.getElementById('v45DecemberDate').value;const preview=document.getElementById('v45DecemberPreview');if(!v44ValidDate(val)||!val.startsWith(v45DecemberYear+'-12-')){preview.textContent='Scegli un giorno di dicembre.';return;}const end=addDays(toDate(val),-1);preview.textContent='Fine dicembre: '+formatDate(end)+' · Inizio gennaio: '+formatDate(toDate(val));}
+    function v45OpenDecember(){const p=currentPeriod();if(p.labelMonth!==11)return;v45DecemberYear=p.labelYear;const input=document.getElementById('v45DecemberDate');input.min=v45DecemberYear+'-12-01';input.max=v45DecemberYear+'-12-31';input.value=dateKey(payday(v45DecemberYear,11));v45DecemberPreview();const modal=document.getElementById('v45DecemberModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+    function v45CloseDecember(){const modal=document.getElementById('v45DecemberModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');v45DecemberYear=null;}
+    function v45SaveDecember(reset=false){const year=v45DecemberYear;if(year===null)return;const value=document.getElementById('v45DecemberDate').value;if(!reset&&(!v44ValidDate(value)||!value.startsWith(year+'-12-'))){showAppPopup('Seleziona una data valida di dicembre.');return;}const old=currentPeriod();const today=getPeriod(new Date());const followToday=old.labelYear===today.labelYear&&old.labelMonth===today.labelMonth;const dates={...(state.settings.decemberPaydays||{})};if(reset)delete dates[year];else dates[year]=value;state.settings.decemberPaydays=dates;state.periodDate=followToday?todayKey():dateKey(periodForLabel(old.labelYear,old.labelMonth).start);v45CloseDecember();saveState();renderAll();syncSettingsControls();showToast(reset?'Data automatica ripristinata':'Periodo di dicembre aggiornato');}
 
     function openSideMenu(panel='quick'){setTab('menu');renderDrawerContent(panel)}
     function closeSideMenu(){if(activeTab==='menu')setTab('home');else syncMovementScrollLock()}
@@ -2870,7 +2898,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
               <summary>2. Mese finanziario</summary>
               <div class="help-body">
                 <p>Il periodo non segue per forza il mese solare. L'app usa un <b>mese finanziario</b> basato sul ciclo stipendio. Il giorno di avvio di un nuovo periodo viene considerato solo nel nuovo periodo, mai anche nel precedente.</p>
-                <p>La regola base considera il 27 come riferimento. Se il 27 cade di sabato, domenica o festivo italiano, il giorno utile viene anticipato.</p>
+                <p>La regola base considera il 27 come riferimento. Se il 27 cade di sabato, domenica o festivo italiano, il giorno utile viene anticipato. Solo per dicembre puoi personalizzare la data di accredito tramite la matita accanto ai giorni rimanenti nella Home; la scelta è indipendente per ogni anno.</p>
                 <ul class="help-list">
                   <li><b>Freccia sinistra/destra:</b> cambia periodo.</li>
                   <li><b>Archivio mesi:</b> apre un periodo già registrato.</li>
@@ -2996,7 +3024,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       const cp=currentPeriod();
       const ensurePeriod=p=>{
         const key=`${p.labelYear}-${p.labelMonth}`;
-        if(!map.has(key)) map.set(key,{label:p.label,labelYear:p.labelYear,labelMonth:p.labelMonth,range:p.range,date:dateKey(new Date(p.labelYear,p.labelMonth,15)),count:0,entrate:0,uscite:0,saldo:0,isCurrent:sameDate(p.start,cp.start)&&sameDate(p.end,cp.end)});
+        if(!map.has(key)) map.set(key,{label:p.label,labelYear:p.labelYear,labelMonth:p.labelMonth,range:p.range,date:dateKey(p.start),count:0,entrate:0,uscite:0,saldo:0,isCurrent:sameDate(p.start,cp.start)&&sameDate(p.end,cp.end)});
         return map.get(key);
       };
       ensurePeriod(cp);
@@ -3055,10 +3083,18 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       return sameDate(d,pasqua) || sameDate(d,pasquetta);
     }
     function isNonWorkingDay(d){return d.getDay()===0 || d.getDay()===6 || isItalianHoliday(d)}
-    function payday(year,monthIndex){
+    function v45NormalizeDecember(value){
+      const out={};if(value&&typeof value==='object'&&!Array.isArray(value))for(const [year,date] of Object.entries(value))if(/^\d{4}$/.test(year)&&typeof date==='string'&&date.startsWith(year+'-12-')&&v44ValidDate(date))out[year]=date;return out;
+    }
+    function automaticPayday(year,monthIndex){
       let d=new Date(year,monthIndex,27);
       while(isNonWorkingDay(d)) d=addDays(d,-1);
       return d;
+    }
+    function payday(year,monthIndex){
+      const normalized=new Date(year,monthIndex,1);const y=normalized.getFullYear(),m=normalized.getMonth();
+      const custom=m===11?state.settings?.decemberPaydays?.[y]:null;
+      return custom?toDate(custom):automaticPayday(y,m);
     }
     function periodForLabel(year,monthIndex){
       const start=payday(year,monthIndex-1);
@@ -3181,7 +3217,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       
       const insights=[['💡','Categoria più costosa',top?top.name+' · '+fmt.format(top.spent):'Nessuna uscita registrata'],['📊','Media settimanale',fmt.format(avg)+' · '+elapsedWeeks+' sett. trascorse'],['🔮','Proiezione fine periodo',fmt.format(projection)+' di uscite stimate'],['🗓️','Giorni rimanenti',days+' · fino al '+formatDate(p.end).slice(0,5)]];
       
-      document.getElementById('infoStrip').innerHTML=insights.map(([icon,title,value])=>`<div class="insight-row"><span class="category-emoji">${icon}</span><div><span>${title}</span><b>${escapeHtml(value)}</b></div></div>`).join('');
+      document.getElementById('infoStrip').innerHTML=insights.map(([icon,title,value],i)=>`<div class="insight-row"><span class="category-emoji">${icon}</span><div><span>${title}</span><b>${escapeHtml(value)}</b>${i===3&&p.labelMonth===11&&state.settings.decemberPaydays?.[p.labelYear]?'<small class="v45-manual-note">Data di accredito personalizzata</small>':''}</div>${i===3&&p.labelMonth===11?`<button type="button" class="v45-edit-date" id="v45DecemberEdit" aria-label="Modifica data accredito di dicembre" title="Modifica data accredito"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16 4l4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20z"/></svg></button>`:''}</div>`).join('');
       document.getElementById('homeBudgetPreview').innerHTML=rows.length?rows.slice(0,4).map(r=>`<div class="budget-preview-row">${emojiBadge(r.name)}<div class="budget-preview-main"><div><b>${escapeHtml(r.name)}</b><span class="${r.out?'redText':''}">${fmt.format(r.spent)} <small>/ ${fmt.format(r.max)}</small></span></div><div class="preview-track"><i class="${r.out?'over':''}" style="width:${r.max>0?Math.max(0,Math.min(100,r.spent/r.max*100)):(r.spent>0?100:0)}%"></i></div></div></div>`).join(''):'<div class="empty">Nessuna categoria disponibile.</div>';
       const recent=currentMovements().slice().sort((a,b)=>movementDateTimestamp(b)-movementDateTimestamp(a)||movementInsertTimestamp(b)-movementInsertTimestamp(a)).slice(0,4);
       document.getElementById('homeRecent').innerHTML=recent.length?recent.map(m=>`<div class="recent-row">${emojiBadge(m.category,m.type)}<div><b>${escapeHtml(m.desc)}</b><small>${escapeHtml(m.category)} · ${formatDate(toDate(m.date)).slice(0,5)}</small></div><strong class="${m.type==='entrata'?'greenText':'redText'}">${m.type==='entrata'?'+':'−'}${fmt.format(m.amount)}</strong></div>`).join(''):'<div class="empty">Nessun movimento. Premi + per iniziare.</div>';
@@ -3426,7 +3462,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
       }
     }
     function isAnyOverlayOpen(){
-      return !!document.querySelector('#entryModal.open,#sideMenu.open,#settingsModal.open,#messageModal.open,#wipeAllModal.open,#categoryReplaceModal.open,#pdfExportModal.open,#monthlyBackupModal.open');
+      return !!document.querySelector('#entryModal.open,#sideMenu.open,#settingsModal.open,#messageModal.open,#wipeAllModal.open,#categoryReplaceModal.open,#pdfExportModal.open,#v45DecemberModal.open,#monthlyBackupModal.open');
     }
     function syncMovementScrollLock(){
       const locked=activeTab==='movements' && !state.movementsOpen && !isAnyOverlayOpen();
@@ -3538,7 +3574,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
         ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle=colors.muted;ctx.textAlign='right';
-        ctx.fillText(Math.round(val).toLocaleString('it-IT')+' €',pad.l-8,y+3.5);
+        ctx.fillText(nf.format(Math.round(val))+' €',pad.l-8,y+3.5);
       }
 
       const pts=data.map((d,i)=>({
@@ -3681,7 +3717,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
     }
     function drawCategoryChart(){
       const host=document.getElementById('categoryViz');if(!host)return;
-      const data=budgetRows().sort((a,b)=>b.spent-a.spent||byAlpha(a,b)).map(r=>({label:r.name,value:r.spent,max:r.max,out:r.out}));
+      const data=budgetRows().sort((a,b)=>Number(b.out)-Number(a.out)||b.spent-a.spent||byAlpha(a,b)).map(r=>({label:r.name,value:r.spent,max:r.max,out:r.out}));
       const signature=JSON.stringify(data.map(d=>[d,categoryEmoji(d.label)]));if(host._renderSignature===signature)return;
       const previousWidths=new Map(host._opticalWidths||[]);
       host.innerHTML=data.length?data.map((d,i)=>{const ratio=d.max>0?Math.max(0,Math.min(1,d.value/d.max)):(d.value>0?1:0);return `<button type="button" class="category-viz-row ${d.out?'out':''} ${d.value===0?'zero':''}" data-i="${i}" aria-label="${escapeHtml(d.label)}: ${fmt.format(d.value)}, budget ${fmt.format(d.max)}"><span class="category-viz-meta"><span class="category-viz-name">${emojiBadge(d.label)} ${escapeHtml(d.label)}</span><span class="category-viz-values"><span class="category-viz-spent">${fmt.format(d.value)}</span><span class="category-viz-max">max ${fmt.format(d.max)}</span></span></span><span class="category-viz-track"><span class="category-viz-fill" style="width:${ratio*100}%"></span></span></button>`}).join(''):'<div class="empty">Nessuna categoria uscita.</div>';
@@ -3819,7 +3855,7 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
         showAppPopup('Backup completo scaricato. App ripulita: movimenti, categorie, budget, profili e impostazioni sono stati eliminati.');
       },350);
     }
-    function csv(rows){const header=['data','descrizione','tipo','categoria','importo'];const lines=[header.join(';')];rows.forEach(m=>lines.push([m.date,m.desc,m.type,m.category,String(m.amount).replace('.',',')].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')));return lines.join('\n')}
+    function csv(rows){const header=['data','descrizione','tipo','categoria','importo'];const lines=[header.join(';')];rows.forEach(m=>lines.push([m.date,m.desc,m.type,m.category,String(m.amount)].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')));return lines.join('\n')}
 
     function updateEntryVisual(){const type=document.getElementById('mType').value;document.querySelectorAll('[data-entry-type]').forEach(b=>{b.classList.toggle('active',b.dataset.entryType===type);b.setAttribute('aria-pressed',String(b.dataset.entryType===type))});}
     let inlineReturnTab=null, inlineCloseTimer=0;
@@ -4169,11 +4205,11 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
     document.getElementById('settingsBack').addEventListener('click',closeSettings);
     const settingsCloseBtn=document.getElementById('settingsClose');if(settingsCloseBtn)settingsCloseBtn.addEventListener('click',closeSettings);
     settingsModal.addEventListener('click',e=>{if(e.target===settingsModal)closeSettings()});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('entryModal').classList.contains('expanded')&&activeTab==='home')cancelEntry();closeSettings();closeAppPopup();closeCategoryReplaceModal();closePdfExportModal();closeWipeAllModal();closeMonthlyBackupReminder(true)}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('entryModal').classList.contains('expanded')&&activeTab==='home')cancelEntry();closeSettings();closeAppPopup();closeCategoryReplaceModal();closePdfExportModal();v45CloseDecember();closeWipeAllModal();closeMonthlyBackupReminder(true)}});
 
     let monthSlideAnimation=null;
     function changeDisplayedMonth(direction){
-      const p=currentPeriod();const d=new Date(p.labelYear,p.labelMonth+direction,15);
+      const p=currentPeriod();const label=new Date(p.labelYear,p.labelMonth+direction,1);const d=periodForLabel(label.getFullYear(),label.getMonth()).start;
       const draft=document.getElementById('entryModal').classList.contains('expanded');state.periodDate=dateKey(d);if(!draft)state.selectedDate=todayKey();saveState();renderAll();if(!draft)resetHomeDefaults(true);
       const pill=document.querySelector('.period-pill');
       if(monthSlideAnimation)monthSlideAnimation.cancel();
@@ -4193,6 +4229,14 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
     document.getElementById('notificationToggle').addEventListener('click',toggleNotifications);
     document.getElementById('notificationThreshold').addEventListener('change',updateNotificationThreshold);
     document.getElementById('testNotificationsBtn').addEventListener('click',()=>checkInternalNotifications(true));
+    document.getElementById('infoStrip').addEventListener('click',e=>{if(e.target.closest('#v45DecemberEdit'))v45OpenDecember();});
+    document.getElementById('v45DecemberDate').addEventListener('input',v45DecemberPreview);
+    document.getElementById('v45DecemberForm').addEventListener('submit',e=>{e.preventDefault();v45SaveDecember();});
+    document.getElementById('v45DecemberReset').addEventListener('click',()=>v45SaveDecember(true));
+    document.getElementById('v45DecemberCancel').addEventListener('click',v45CloseDecember);
+    document.getElementById('v45DecemberModal').addEventListener('click',e=>{if(e.target.id==='v45DecemberModal')v45CloseDecember();});
+    document.getElementById('pdfYearSelect').addEventListener('change',v45UpdatePdfRange);
+    document.getElementById('pdfPeriodSelect').addEventListener('change',v45UpdatePdfRange);
     document.getElementById('exportPdfBtn').addEventListener('click',openPdfExportModal);
     document.getElementById('cancelPdfExport').addEventListener('click',closePdfExportModal);
     document.getElementById('confirmPdfExport').addEventListener('click',confirmPdfExport);
@@ -4255,8 +4299,8 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
           navigator.serviceWorker.addEventListener('controllerchange', () => {
             if (firstControlReloaded) return;
             firstControlReloaded = true;
-            if (!sessionStorage.getItem('tracciatore-spese-revamp-first-control-v4.4')) {
-              sessionStorage.setItem('tracciatore-spese-revamp-first-control-v4.4', '1');
+            if (!sessionStorage.getItem('tracciatore-spese-revamp-first-control-v4.5')) {
+              sessionStorage.setItem('tracciatore-spese-revamp-first-control-v4.5', '1');
               location.reload();
             }
           });
@@ -4270,8 +4314,8 @@ body.rev3 #menu .recurring-end-field[hidden]{display:none!important;}body.rev3 #
           if(navigator.onLine) await registration.update().catch(()=>{});
           await navigator.serviceWorker.ready;
 
-          if (!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v44')) {
-            localStorage.setItem('tracciatore-spese-revamp-offline-ready-v44', '1');
+          if (!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v45')) {
+            localStorage.setItem('tracciatore-spese-revamp-offline-ready-v45', '1');
             if (typeof showToast === 'function') showToast('App pronta anche senza connessione');
           }
         } catch (error) {

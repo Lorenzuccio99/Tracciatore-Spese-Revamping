@@ -1,6 +1,6 @@
-const CACHE_NAME = 'tracking-spese-next-revamp-v44';
+const CACHE_NAME = 'tracking-spese-next-revamp-v45';
 const INDEX_URL = './index.html';
-const VERSIONED_INDEX_URL = './index.html?v=4.4';
+const VERSIONED_INDEX_URL = './index.html?v=4.5';
 
 const APP_SHELL = [
   './',
