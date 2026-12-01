@@ -1,9 +1,16 @@
-Tracciatore Spese – v4.6 | Advanced Storage & Reliability
+AGGIORNAMENTO v4.6.1 — Silent Navigation
+- Da v4.6: stesso database IndexedDB, schema, identificatori e copie di sicurezza. Nessuna nuova migrazione.
+- Rimosso il banner temporaneo di salvataggio in corso. Il banner persistente compare solo in caso di errore, con Riprova salvataggio.
+- Navigazione tra sezioni e mesi, apertura archivio e operazioni puramente grafiche non generano scritture finanziarie. Le preferenze reali, i movimenti e le ricorrenze continuano a essere salvati. Lo stato di navigazione resta in memoria durante la sessione; all'avvio resta la Home del periodo corrente.
+- Conferma dei movimenti dopo la transazione invariata. Stato di avanzamento ancora disponibile nella diagnostica delle Impostazioni.
+- Prima di aggiornare esportare un backup JSON esterno. Caricare il pacchetto completo senza cancellare i dati web.
+
+Tracciatore Spese – v4.6.1 | Silent Navigation
 
 INSTALLAZIONE E MIGRAZIONE
 1. Dalla v4.5.2 esporta il backup JSON completo e verifica che sia salvato in File/iCloud Drive.
 2. Chiudi le altre schede e istanze dell'app. Carica tutti i file del pacchetto nella radice dello stesso repository GitHub Pages.
-3. Apri online il link con ?v=4.6; poi chiudi e riapri dalla stessa icona Home. Al primo avvio può comparire una schermata di verifica mentre avviene la migrazione: non interromperla.
+3. Apri online il link con ?v=4.6.1; poi chiudi e riapri dalla stessa icona Home. Al primo avvio può comparire una schermata di verifica mentre avviene la migrazione: non interromperla.
 4. In Impostazioni > Dati e report verifica che l'archivio principale (IndexedDB) sia attivo, la copia locale aggiornata, e controlla i tuoi movimenti, budget, categorie e ricorrenze.
 5. Esegui i test su iPhone: nuovo movimento, chiusura/riapertura, offline e download PDF. Effettua poi un backup JSON aggiornato.
 Non cancellare i dati dei siti web, non disinstallare la PWA e non pubblicare mai i backup personali su GitHub. Non tornare direttamente a una vecchia versione: dopo la migrazione LocalStorage non contiene più l'archivio finanziario. Un eventuale ritorno richiede una procedura di ripristino da un JSON recente.
@@ -18,7 +25,7 @@ MODIFICHE RICHIESTE
 - Esportazione PDF: Salva PDF esegue il download diretto del file A4; eliminato il pulsante duplicato Scarica direttamente e la condivisione PDF.
 - Archivio Mesi: tutti gli anni chiusi all'apertura dell'app, espandibili manualmente. Le aperture sono conservate solo durante la sessione. Il Salvadanaio mantiene il comportamento precedente.
 - Analisi intelligente / Prossime scadenze: elenco nominativo con data e importo, ordinato per scadenza, totale nei prossimi 7 giorni; nessuna modifica alle ricorrenze o ai movimenti.
-- Design, Liquid Glass, periodo dicembre personalizzabile, backup, impostazioni e funzioni della v4.5.2 mantenuti. Cache versionata v4.6.
+- Design, Liquid Glass, periodo dicembre personalizzabile, backup, impostazioni e funzioni della v4.5.2 mantenuti. Cache versionata v4.6.1.
 
 COLLAUDO E LIMITI
 Test Chromium a 393 x 852 px: migrazione, recupero, errori di scrittura, apertura archivio mesi, scadenze, aggiunta movimenti, import/export JSON, PDF scaricato e verificato in formato A4. Prova con 60.000 movimenti dimostrativi e aggiunta del 60.001esimo: un solo record aggiunto nel registro principale, senza riscrivere gli altri. L'ambiente impedisce la navigazione su origini locali: per il collaudo sono stati simulati gli archivi e il service worker non è stato attivato. Non è un benchmark del dispositivo e non verifica il comportamento fisico di IndexedDB, la cache offline effettiva o il download nativo di Safari. Queste prove vanno confermate sul dispositivo. Usare una sola istanza dell'app per evitare conflitti; le scritture concorrenti vengono controllate tramite revisione.

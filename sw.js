@@ -1,6 +1,6 @@
-const CACHE_NAME='tracking-spese-next-revamp-v46';
+const CACHE_NAME='tracking-spese-next-revamp-v461';
 const INDEX_URL='./index.html';
-const VERSION='4.6';
+const VERSION='4.6.1';
 const SHELL=['./manifest.json','./apple-touch-icon.png','./apple-touch-icon-precomposed.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-1024.png','./icons/apple-touch-icon.png','./icons/favicon-32.png','./icons/favicon-16.png','./icona-app-1024.png'];
 async function validIndex(response){return response&&response.ok&&(await response.clone().text()).includes('data-app-version="'+VERSION+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const response=await fetch(INDEX_URL,{cache:'reload'});if(!await validIndex(response))throw Error('Versione HTML non corrispondente');const cache=await caches.open(CACHE_NAME);await cache.put(INDEX_URL,response.clone());await cache.put('./',response.clone());await Promise.allSettled(SHELL.map(async url=>{const r=await fetch(url,{cache:'reload'});if(r.ok)await cache.put(url,r);}));await self.skipWaiting();})()));
