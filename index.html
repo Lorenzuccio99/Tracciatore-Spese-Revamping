@@ -1897,10 +1897,14 @@ body.rev3 #pdfExportModal,body.rev3 #v45DecemberModal{z-index:180!important;back
 body.rev3 #v45DecemberForm{display:grid;gap:10px;min-width:0;}
 body.rev3 #v45DecemberForm input,body.rev3 #pdfExportModal select{width:100%;min-width:0;max-width:100%;font-size:16px;box-sizing:border-box;min-height:44px;}
 body.rev3 #pdfExportModal .field{display:grid;gap:8px;min-width:0;}
+body.rev3 #pdfExportModal .settings-sheet{background:#f8fafc!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+body.rev3.dark-mode #pdfExportModal .settings-sheet{background:#182438!important;}
+body.rev3 #pdfSaveStatus{font-size:13px;line-height:1.4;}
 body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;}
 </style>
-</head>
-<body data-app-version="4.4" class="rev3">
+<style id="v452-boot-style">#v452Recovery[hidden],#v452RecoveryActions[hidden]{display:none!important}.v452-starting #v452Recovery{display:flex;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:24px;background:var(--bg,#edf1f7);color:var(--text,#182235)}#v452Recovery.v452-transparent{background:transparent}#v452Recovery.v452-transparent .v452-recovery-card{visibility:hidden}.v452-recovery-card{max-width:340px;width:100%;border-radius:24px;padding:24px;background:var(--card,#fff);box-shadow:0 12px 40px #0002}.v452-recovery-card p{line-height:1.5}.v452-recovery-card button,.v452-recovery-card label{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;text-align:center}.v452-recovery-card input{max-width:100%;margin:8px 0}.v452-starting #v452Recovery:not([hidden]){pointer-events:auto}</style></head>
+<body data-app-version="4.5.2" class="rev3">
+<div id="v452Recovery" role="dialog" aria-label="Verifica archivio" hidden><div class="v452-recovery-card"><strong>Verifica archivio locale</strong><p id="v452RecoveryText">Controllo delle copie di sicurezza…</p><div id="v452RecoveryActions" hidden><button type="button" class="secondary" id="v452Retry">Riprova</button><label class="secondary" for="v452RecoveryFile">Importa backup JSON</label><input id="v452RecoveryFile" type="file" accept=".json,application/json"><button type="button" class="secondary" id="v452New">Avvia nuovo archivio</button></div></div></div>
   <div id="revampBackdrop" aria-hidden="true"></div>
   <div class="shell">
     <div class="sticky-head">
@@ -2150,7 +2154,7 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
 <button class="mini-dark" id="testNotificationsBtn" type="button">Verifica</button>
 <div class="settings-status" id="notificationStatus">Notifiche interne attive</div>
 </div>
-</div></details></div></section><section class="pref-group"><h3>Dati e report</h3><div class="pref-list"><div class="v40-pref"><strong>Ultimo backup avviato</strong><small id="v40LastBackup">Mai registrato</small><label for="v40Reminder">Promemoria backup</label><select class="setting-select" id="v40Reminder"><option value="monthly">Mensile</option><option value="weekly">Settimanale</option><option value="off">Disattivato</option></select><small>Avvisi solo quando apri o utilizzi l’app.</small></div><div class="v40-pref"><button class="secondary" id="v40Integrity" type="button">Verifica integrità dati</button><button class="secondary" id="v40Offline" type="button">Verifica modalità offline</button><small id="v40OfflineStatus" role="status">Controllo su richiesta</small></div><div class="backup-grid backup-grid-minimal">
+</div></details></div></section><section class="pref-group"><h3>Dati e report</h3><div class="pref-list"><div class="v40-pref"><strong>Ultimo backup avviato</strong><small id="v40LastBackup">Mai registrato</small><label for="v40Reminder">Promemoria backup</label><select class="setting-select" id="v40Reminder"><option value="monthly">Mensile</option><option value="weekly">Settimanale</option><option value="off">Disattivato</option></select><small>Avvisi solo quando apri o utilizzi l’app.</small></div><div class="v40-pref"><button class="secondary" id="v40Integrity" type="button">Verifica integrità dati</button><button class="secondary" id="v40Offline" type="button">Verifica modalità offline</button><small id="v40OfflineStatus" role="status">Controllo su richiesta</small><small id="v452StorageStatus" role="status" aria-live="polite">Verifica archivi locali…</small><button class="secondary" id="v452ShareBackup" type="button">Salva backup JSON su File</button><small>La copia locale non sostituisce un backup su iCloud Drive.</small></div><div class="backup-grid backup-grid-minimal">
 <button class="backup-btn" id="backupJson"><span>💾</span>Backup Completo<br/>(JSON)</button>
 <button class="backup-btn purple" id="importBtn"><span>📥</span>Importa Backup<br/>precedente</button>
 </div><div class="setting-card">
@@ -2259,8 +2263,10 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       </div>
       <div class="modal-actions">
         <button class="secondary" id="cancelPdfExport" type="button">Annulla</button>
-        <button class="primary" id="confirmPdfExport" type="button">Esporta PDF</button>
+        <button class="primary" id="confirmPdfExport" type="button">Salva PDF</button>
       </div>
+      <button class="secondary" id="downloadPdfDirect" type="button" style="width:100%;margin-top:8px">Scarica direttamente</button>
+      <p class="settings-copy" id="pdfSaveStatus" role="status" aria-live="polite" style="margin-top:8px">Su iPhone scegli Salva su File nel menu di condivisione.</p>
     </section>
   </div>
 <div class="toast" id="toast"></div>
@@ -2395,11 +2401,27 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     }
     function v40SaveSelected(){const items=selectedExpenseMovements().map(m=>({id:m.id,desc:m.desc,category:m.category,date:m.date,amount:m.amount}));if(!items.length)return;showAppPopup('Assegna un nome a questo riepilogo.');document.getElementById('messageModalTitle').textContent='Salva riepilogo';const input=document.createElement('input');input.id='v40SummaryName';input.className='input';input.placeholder='Es. Viaggio Vienna';input.maxLength=100;input.setAttribute('aria-label','Nome riepilogo');document.getElementById('messageModalText').after(input);document.getElementById('messageModalCancel').hidden=false;document.getElementById('messageModalOk').textContent='Salva';pendingAppConfirmation=accepted=>{const name=input.value.trim();input.remove();if(!accepted)return;if(!name){showAppPopup('Inserisci un nome per il riepilogo.');return;}state.settings.savedSummaries.push({id:uid(),name,createdAt:new Date().toISOString(),items});saveState();movementSelectionMode=false;selectedExpenseIds.clear();renderMovements();showToast('Riepilogo salvato nel Menu rapido');};}
     function v40Integrity(){const problems=[];const ids=new Set(),cats=new Set(state.categories.map(c=>c.type+'|'+c.name));for(const m of state.movements){if(ids.has(m.id))problems.push('ID movimento duplicato');ids.add(m.id);if(!Number.isFinite(Number(m.amount))||Number(m.amount)<0)problems.push('Importo non valido');if(!cats.has(m.type+'|'+m.category))problems.push('Categoria non associata');if(!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||!Number.isFinite(Date.parse(m.date))||dateKey(toDate(m.date))!==m.date)problems.push('Data non valida');}return [...new Set(problems)];}
-    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v44');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
+    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v452');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
 
-    let state = loadState();
+    // v4.5.2: localStorage + IndexedDB. No startup write before recovery.
+    const v452DBName='tracciatoreSpeseRevamping_safety_v1';
+    let v452DBPromise=null, v452Record=null, v452Ready=false, v452LocalReadOK=false, v452LocalOK=false, v452MirrorOK=false, v452Persist='non verificata', v452WriteQueue=Promise.resolve(), v452Notice='', v452Raw=null, v452BootError='', v452Generation=0;
+    function v452Hash(text){let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');}
+    function v452Shape(x){return !!x&&typeof x==='object'&&Array.isArray(x.movements)&&Array.isArray(x.categories)&&x.categories.every(c=>c&&typeof c==='object'&&typeof c.name==='string')&&x.movements.every(m=>m&&typeof m==='object'&&typeof m.date==='string'&&Number.isFinite(Number(m.amount))&&typeof m.category==='string');}
+    function v452Decode(raw){try{if(!raw)return null;const x=JSON.parse(raw);if(!v452Shape(x))return null;const meta=x._v452;delete x._v452;const payload=JSON.stringify(x);if(meta&&(!Number.isSafeInteger(meta.revision)||meta.revision<1||meta.hash!==v452Hash(payload)))return null;return {payload,revision:meta?.revision||0,hash:v452Hash(payload),savedAt:meta?.savedAt||'',reset:meta?.reset===true,legacy:!meta};}catch{return null;}}
+    function v452ValidRecord(r){try{return !!r&&Number.isSafeInteger(r.revision)&&r.revision>0&&typeof r.payload==='string'&&v452Hash(r.payload)===r.hash&&v452Shape(JSON.parse(r.payload));}catch{return false;}}
+    function v452OpenDB(){if(v452DBPromise)return v452DBPromise;v452DBPromise=new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('IndexedDB non disponibile'));return;}let expired=false;const request=indexedDB.open(v452DBName,1);const timer=setTimeout(()=>{expired=true;reject(Error('IndexedDB non risponde'));},2500);request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots');};request.onsuccess=()=>{clearTimeout(timer);const db=request.result;if(expired){db.close();return;}db.onversionchange=()=>{db.close();v452DBPromise=null;};resolve(db);};request.onerror=()=>{clearTimeout(timer);reject(request.error);};request.onblocked=()=>{clearTimeout(timer);expired=true;reject(Error('IndexedDB bloccato'));};});v452DBPromise.catch(()=>{v452DBPromise=null;});return v452DBPromise;}
+    async function v452ReadMirror(){const db=await v452OpenDB();return new Promise((resolve,reject)=>{const tx=db.transaction('snapshots','readonly'),store=tx.objectStore('snapshots');const a=store.get('latest'),b=store.get('previous');const timer=setTimeout(()=>{try{tx.abort();}catch{}reject(Error('Lettura scaduta'));},1800);tx.oncomplete=()=>{clearTimeout(timer);resolve([a.result,b.result]);};tx.onerror=tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Lettura non riuscita'));};});}
+    function v452Status(){const el=document.getElementById('v452StorageStatus');if(!el)return;el.textContent=(v452LocalOK?'Archivio principale: attivo':'Archivio principale: non verificato')+' · '+(v452MirrorOK?'Copia locale: aggiornata':'Copia locale: in attesa o non disponibile')+' · Persistenza: '+v452Persist+(v452Record?.savedAt?' · Ultimo salvataggio: '+new Date(v452Record.savedAt).toLocaleString('it-IT'):'');}
+    function v452WriteLocal(record){try{const data=JSON.parse(record.payload);data._v452={revision:record.revision,hash:record.hash,savedAt:record.savedAt,reset:record.reset===true};localStorage.setItem(STORAGE_KEY,JSON.stringify(data));v452LocalOK=true;}catch{v452LocalOK=false;}v452Status();return v452LocalOK;}
+    function v452QueueMirror(record,reset=record.reset===true){const gen=++v452Generation;v452MirrorOK=false;v452Status();v452WriteQueue=v452WriteQueue.catch(()=>{}).then(async()=>{try{const db=await v452OpenDB();await new Promise((resolve,reject)=>{const tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),read=store.get('latest');read.onsuccess=()=>{const old=read.result;if(v452ValidRecord(old)&&old.revision>record.revision){tx.abort();return;}if(reset)store.delete('previous');else if(v452ValidRecord(old)&&old.hash!==record.hash)store.put(old,'previous');store.put(record,'latest');};const timer=setTimeout(()=>{try{tx.abort();}catch{}reject(Error('Scrittura scaduta'));},5000);tx.oncomplete=()=>{clearTimeout(timer);resolve();};tx.onerror=tx.onabort=()=>{clearTimeout(timer);reject(tx.error||Error('Copia non salvata'));};});if(gen===v452Generation)v452MirrorOK=true;}catch{if(gen===v452Generation)v452MirrorOK=false;if(!v452LocalOK)showAppPopup('Salvataggio locale non confermato. Esporta subito un backup JSON e non chiudere l’app.');}finally{v452Status();}});return v452WriteQueue;}
+    function v452Save(s=state,reset=false){if(!v452Ready)return;const payload=JSON.stringify(s);if(v452Record&&v452Record.payload===payload&&!reset){if(!v452LocalOK)v452WriteLocal(v452Record);return;}const record={payload,revision:Math.max(Date.now(),(v452Record?.revision||0)+1),hash:v452Hash(payload),savedAt:new Date().toISOString(),reset:reset||v452Record?.reset===true&&!v452MirrorOK};v452Record=record;const ok=v452WriteLocal(record);v452QueueMirror(record,record.reset);if(!ok)showToast('Archivio principale non disponibile: verifica la copia locale e salva un backup.');}
+    async function v452Persistence(){try{const storage=navigator.storage;if(!storage?.persisted){v452Persist='non supportata';}else{let granted=await storage.persisted();if(!granted&&storage.persist)granted=await storage.persist();v452Persist=granted?'concessa':'non concessa';}}catch{v452Persist='non disponibile';}v452Status();}
+    function v452Normalize(raw){const parsed=JSON.parse(raw);parsed.theme=parsed.theme||'light';parsed.selectedDate=todayKey();parsed.periodDate=parsed.periodDate||parsed.selectedDate;parsed.settings=normalizeImportedSettings(parsed);parsed.categories=parsed.categories.map(normalizeCategoryRecord).filter(c=>c.name);if(['normal','summer','christmas'].includes(parsed.settings.seasonalProfile))parsed.settings.seasonalProfile='';return parsed;}
+    function v452ReadLocal(){try{v452Raw=localStorage.getItem(STORAGE_KEY);v452LocalReadOK=true;return v452Decode(v452Raw);}catch{v452Raw=null;return null;}}
+    let v452InitialLocal=v452ReadLocal();
+    let state;try{state=v452InitialLocal?v452Normalize(v452InitialLocal.payload):defaultState();}catch{v452InitialLocal=null;state=defaultState();}
     let activeTab = 'home';
-    applyTheme(state.theme || 'light');
     let scrollTimer = null;
 
     function uid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
@@ -2417,23 +2439,7 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       merged.savingsGoalNotificationEnabled = Boolean(importedSettings.savingsGoalNotificationEnabled ?? importedSettings.notificaObiettivoRisparmio ?? imported.notificaObiettivoRisparmio ?? false);
       if(!('hideHomeBalance' in importedSettings)&&importedSettings.privacyAmounts===true)merged.hideHomeBalance=true;return normalizeV40Settings(merged,imported.theme||imported.tema);
     }
-    function loadState(){
-      try{
-        const raw=localStorage.getItem(STORAGE_KEY);
-        if(raw){
-          const parsed=JSON.parse(raw);
-          if(!parsed.theme) parsed.theme='light';
-          parsed.selectedDate=dateKey(new Date());
-          parsed.periodDate=parsed.periodDate || parsed.selectedDate;
-          parsed.settings=normalizeImportedSettings(parsed);
-          parsed.categories = Array.isArray(parsed.categories) ? parsed.categories.map(normalizeCategoryRecord).filter(c=>c.name) : defaultState().categories.map(normalizeCategoryRecord);
-          if(['normal','summer','christmas'].includes(parsed.settings.seasonalProfile)) parsed.settings.seasonalProfile='';
-          return parsed;
-        }
-      }catch(e){}
-      const s=defaultState(); saveState(s); return s;
-    }
-    function saveState(s=state){localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}
+    function saveState(s=state){v452Save(s)}
     let toastTimer=null;
     function showToast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
 
@@ -2598,91 +2604,69 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       return rows.filter(r=>r.spent>0).map(r=>({name:r.name,spent:r.spent,budgetPct:r.budget||0,max:r.max,residual:r.residual,status:r.out?'Fuori budget':'Dentro budget'}));
     }
     function escapeReportHtml(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-    function exportCurrentPeriodPdf(periodOverride){
-      const p=periodOverride || currentPeriod();
-      const totalsNow=totalsForPeriod(p);
-      const movements=movementsForPeriod(p).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type));
-      const budget=budgetRowsForPeriod(p);
-      const monthName = p.label.replace(' ', '_').toLowerCase();
-      const movementRows = movements.length ? movements.map(m=>`<tr>
-        <td>${escapeReportHtml(formatDate(toDate(m.date)))}</td>
-        <td>${escapeReportHtml(m.desc || 'Movimento')}</td>
-        <td>${escapeReportHtml(m.category)}</td>
-        <td>${m.type==='entrata'?'Entrata':'Uscita'}</td>
-        <td class="amount ${m.type==='entrata'?'positive':'negative'}">${fmt.format(m.amount)}</td>
-      </tr>`).join('') : `<tr><td colspan="5" class="empty-row">Nessun movimento registrato nel mese selezionato.</td></tr>`;
-      const budgetRowsHtml = budget.map(r=>`<tr>
-        <td>${escapeReportHtml(r.name)}</td>
-        <td>${nf.format(r.budget||0)}%</td>
-        <td>${fmt.format(r.max)}</td>
-        <td class="negative">${fmt.format(r.spent)}</td>
-        <td class="${r.residual>=0?'positive':'negative'}">${fmt.format(r.residual)}</td>
-        <td><span class="status ${r.out?'ko':'ok'}">${r.out?'Fuori budget':'Dentro budget'}</span></td>
-      </tr>`).join('');
-      const summaryTiles = `
-        <div class="tile"><span>Entrate Totali</span><strong>${fmt.format(totalsNow.entrate)}</strong></div>
-        <div class="tile"><span>Entrate Extra</span><strong>${fmt.format(totalsNow.extra)}</strong></div>
-        <div class="tile"><span>Uscite Totali</span><strong>${fmt.format(totalsNow.uscite)}</strong></div>
-        <div class="tile"><span>Saldo</span><strong>${fmt.format(totalsNow.saldo)}</strong></div>`;
-      const reportHtml = `<!doctype html>
-<html lang="it"><head><meta charset="utf-8"><title>Report ${escapeReportHtml(p.label)}</title>
-<style>
-  *{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#172033;background:#f5f7fb}
-  .page{max-width:1120px;margin:0 auto;padding:30px 32px 38px}
-  .hero{padding:24px 26px;border-radius:24px;background:linear-gradient(135deg,#eef5ff 0%,#f8f3ff 100%);border:1px solid #d9e3ff;box-shadow:0 18px 45px rgba(31,45,91,.08)}
-  h1{margin:0;font-size:30px;letter-spacing:-.03em}.sub{margin-top:8px;color:#5b667d;font-size:14px;font-weight:700}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-  .tile{border-radius:18px;padding:15px 16px;background:#fff;border:1px solid #e5e9f4;box-shadow:0 8px 20px rgba(31,45,91,.04)}
-  .tile span{display:block;color:#667085;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}.tile strong{font-size:22px;line-height:1.1}
-  .section{margin-top:24px;padding:18px;border-radius:22px;background:#fff;border:1px solid #e9edf6;box-shadow:0 10px 24px rgba(31,45,91,.04)}
-  .section h2{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}.section p.note{margin:0 0 14px;color:#667085;font-size:13px;line-height:1.45}
-  table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:14px;border:1px solid #e9edf6}
-  th,td{padding:10px 12px;border-bottom:1px solid #e9edf6;text-align:left;font-size:12px;vertical-align:top;background:#fff}
-  tr:last-child td{border-bottom:0} th{background:#f3f6ff;color:#475467;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-  .amount{text-align:right;font-weight:800}.positive{color:#0f8f3e;font-weight:800}.negative{color:#d92d20;font-weight:800}
-  .status{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.status.ok{background:#dcfce7;color:#166534}.status.ko{background:#fee2e2;color:#991b1b}
-  .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.meta-box{padding:12px 14px;border-radius:16px;background:#fff;border:1px solid #e4ebff}.meta-box small{display:block;color:#667085;font-weight:800}.meta-box b{display:block;margin-top:6px;font-size:15px}
-  .empty-row{text-align:center;color:#667085;padding:18px}.foot{margin-top:18px;color:#667085;font-size:11px;text-align:center}
-  @media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{padding:14px}.hero,.section{box-shadow:none}.section{page-break-inside:avoid}table{page-break-inside:auto}tr{page-break-inside:avoid;page-break-after:auto}}
-
-</style></head><body>
-<div class="page">
-  <div class="hero">
-    <h1>Report mensile - ${escapeReportHtml(p.label)}</h1>
-    <div class="sub">Periodo finanziario: ${escapeReportHtml(p.range)} · ${v45PeriodStatus(p)} · Report generato da APP Tracking Spese</div>
-    <div class="meta">
-      <div class="meta-box"><small>Movimenti registrati</small><b>${movements.length}</b></div>
-      <div class="meta-box"><small>Inizio periodo</small><b>${escapeReportHtml(formatDate(p.start))}</b></div>
-      <div class="meta-box"><small>Fine periodo</small><b>${escapeReportHtml(formatDate(p.end))}</b></div>
-    </div>
-    <div class="grid">${summaryTiles}</div>
-  </div>
-  <div class="section">
-    <h2>Riepilogo budget categorie</h2>
-    <p class="note">Le categorie sono mostrate in ordine di criticità, così da evidenziare subito quelle più vicine o già fuori budget.</p>
-    <table>
-      <thead><tr><th>Categoria</th><th>Budget %</th><th>Budget max</th><th>Budget speso</th><th>Residuo totale</th><th>Stato</th></tr></thead>
-      <tbody>${budgetRowsHtml}</tbody>
-    </table>
-  </div>
-  <div class="section">
-    <h2>Movimenti del periodo</h2>
-    <p class="note">Elenco completo di entrate e uscite registrate nel mese finanziario selezionato.</p>
-    <table>
-      <thead><tr><th>Data</th><th>Descrizione</th><th>Categoria</th><th>Tipo</th><th class="amount">Importo</th></tr></thead>
-      <tbody>${movementRows}</tbody>
-    </table>
-  </div>
-  <div class="foot">Suggerimento: nella finestra di stampa del browser scegli “Salva come PDF” per esportare il report sul tuo dispositivo.</div>
-</div>
-<scr${'ipt'}>window.onload=()=>{setTimeout(()=>window.print(),180)};window.onafterprint=()=>window.close();<\/script>
-</body></html>`;
-      const win = window.open('', '_blank', 'width=1100,height=850');
-      if(!win){ showToast('Consenti i popup per esportare il PDF'); return; }
-      win.document.open();
-      win.document.write(reportHtml);
-      win.document.close();
-      showToast(`Report ${p.label} pronto per il PDF`);
+    // PDF A4 generated entirely on-device, without print dialogs or external dependencies.
+    function buildPeriodPdf(p){
+      const W=595.28,H=841.89,M=34,R=W-M,inner=W-2*M;
+      const ink='#172033',muted='#526174',green='#087b52',red='#bd3049',blue='#245acb';
+      const totalsNow=totalsForPeriod(p), movements=movementsForPeriod(p).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.type.localeCompare(b.type)),budget=budgetRowsForPeriod(p);
+      const pages=[], images=[];let cmds=[],y=M;
+      const ctx=document.createElement('canvas').getContext('2d');
+      const color=c=>c.match(/\w\w/g).map(x=>(parseInt(x,16)/255).toFixed(3)).join(' ');
+      const num=n=>Number(n).toFixed(2);
+      const clean=s=>String(s??'').replace(/[\u202f\u00a0]/g,' ').replace(/[\r\n\t]+/g,' ');
+      const special=new Map([...Array.from('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ')].map((c,i)=>[c,[128,130,131,132,133,134,135,136,137,138,139,140,142,145,146,147,148,149,150,151,152,153,154,155,156,158,159][i]]));
+      const encode=s=>{let hex='';for(const c of clean(s)){const v=c.codePointAt(0);const b=special.get(c)??(v>=32&&v<=126||v>=160&&v<=255?v:null);if(b===null)return null;hex+=b.toString(16).padStart(2,'0');}return hex;};
+      function measure(s,size,bold=false){ctx.font=`${bold?'bold ':''}${size}px Arial, sans-serif`;return ctx.measureText(clean(s)).width;}
+      function rect(x,top,w,h,fill){cmds.push(`${color(fill)} rg ${num(x)} ${num(H-top-h)} ${num(w)} ${num(h)} re f`);}
+      function line(x1,top,x2,stroke='#e2e8f0'){cmds.push(`${color(stroke)} RG .55 w ${num(x1)} ${num(H-top)} m ${num(x2)} ${num(H-top)} l S`);}
+      function text(s,x,top,size=10,bold=false,fill=ink,align='left',bg='#ffffff'){
+        s=clean(s);const w=measure(s,size,bold);if(align==='right')x-=w;
+        const hex=encode(s);
+        if(hex!==null){cmds.push(`BT /${bold?'F2':'F1'} ${size} Tf ${color(fill)} rg 1 0 0 1 ${num(x)} ${num(H-top-size)} Tm <${hex}> Tj ET`);return;}
+        // Preserve custom non-Latin descriptions and emoji visually using the device's font renderer.
+        const scale=3,c=document.createElement('canvas'),pw=Math.max(1,Math.ceil(w+3)),ph=Math.ceil(size*1.6);c.width=pw*scale;c.height=ph*scale;
+        const g=c.getContext('2d');g.scale(scale,scale);g.fillStyle=bg;g.fillRect(0,0,pw,ph);g.font=`${bold?'bold ':''}${size}px Arial, sans-serif`;g.fillStyle=fill;g.textBaseline='alphabetic';g.fillText(s,0,size);
+        const img={name:'Im'+(images.length+1),data:atob(c.toDataURL('image/jpeg',.94).split(',')[1]),w:c.width,h:c.height};images.push(img);
+        cmds.push(`q ${num(pw)} 0 0 ${num(ph)} ${num(x)} ${num(H-top-ph)} cm /${img.name} Do Q`);
+      }
+      function wrap(value,width,size,bold=false){const s=clean(value);if(!s)return [''];const out=[];let part='';for(const word of s.split(/\s+/)){const trial=part?part+' '+word:word;if(measure(trial,size,bold)<=width){part=trial;continue;}if(part)out.push(part);part='';for(const c of word){if(part&&measure(part+c,size,bold)>width){out.push(part);part='';}part+=c;}}if(part)out.push(part);return out.length?out:[''];}
+      function finish(){line(M,H-35,R);text('Tracciatore Spese  |  '+p.label,M,H-28,8,false,muted);text('Pagina '+(pages.length+1),R,H-28,8,false,muted,'right');pages.push(cmds.join('\n'));cmds=[];}
+      function newPage(){if(cmds.length)finish();y=M;text('Report mensile - '+p.label,M,y,16,true,ink);y+=25;text(p.range+'  |  '+v45PeriodStatus(p),M,y,10,false,muted);y+=24;}
+      function ensure(h){if(y+h>H-49)newPage();}
+      function section(title){ensure(45);text(title,M,y,15,true,ink);y+=24;}
+      function table(title,heads,widths,rows){
+        const head=()=>{rect(M,y,inner,23,'#edf2f8');let x=M;heads.forEach((v,i)=>{text(v,x+5,y+6,8.5,true,muted,'left','#edf2f8');x+=widths[i];});y+=23;};
+        ensure(65);section(title);head();
+        for(const row of rows){const cells=row.map((v,i)=>wrap(v.t,widths[i]-10,9,!!v.b));let offset=0;const max=Math.max(...cells.map(c=>c.length));while(offset<max){if(y+24>H-49){newPage();section(title+' (continua)');head();}const count=Math.min(max-offset,Math.max(1,Math.floor((H-49-y-12)/13)));const rh=count*13+12;let x=M;row.forEach((v,i)=>{cells[i].slice(offset,offset+count).forEach((s,j)=>text(s,v.right?x+widths[i]-5:x+5,y+5+j*13,9,!!v.b,v.c||ink,v.right?'right':'left'));x+=widths[i];});y+=rh;line(M,y,R);offset+=count;}}
+        y+=17;
+      }
+      const cell=(t,c,b=false,right=false)=>({t,c,b,right});
+      newPage();text('Movimenti registrati: '+movements.length,M,y,10,false,muted);y+=22;
+      const tiles=[['Entrate Totali',totalsNow.entrate,green],['Entrate Extra',totalsNow.extra,green],['Uscite Totali',totalsNow.uscite,red],['Saldo',totalsNow.saldo,totalsNow.saldo<0?red:green]];
+      const tw=(inner-10)/2;tiles.forEach(([label,value,c],i)=>{const x=M+(i%2)*(tw+10),top=y+Math.floor(i/2)*58;rect(x,top,tw,48,'#f1f5fa');text(label,x+10,top+7,10,true,muted,'left','#f1f5fa');text(fmt.format(value),x+10,top+22,16,true,c,'left','#f1f5fa');});y+=126;
+      table('Riepilogo budget categorie',['Categoria','Budget %','Budget max','Speso','Residuo','Stato'],[143,53,81,79,79,inner-435],budget.map(r=>[cell(r.name),cell(nf.format(r.budget||0)+'%',muted,false,true),cell(fmt.format(r.max),ink,false,true),cell(fmt.format(r.spent),red,false,true),cell(fmt.format(r.residual),r.residual<0?red:green,true,true),cell(r.out?'Fuori budget':'Dentro budget',r.out?red:green,true)]));
+      if(movements.length)table('Movimenti del periodo',['Data','Descrizione','Categoria','Tipo','Importo'],[67,180,123,62,inner-432],movements.map(m=>[cell(formatDate(toDate(m.date))),cell(m.desc||'Movimento'),cell(m.category),cell(m.type==='entrata'?'Entrata':'Uscita'),cell(fmt.format(m.amount),m.type==='entrata'?green:red,true,true)]));
+      else{section('Movimenti del periodo');text('Nessun movimento registrato nel mese selezionato.',M,y,10,false,muted);y+=20;}
+      finish();
+      // Standard PDF object table, byte offsets and binary streams (ISO-8859-1 bytes).
+      const objs=[null,'<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+      const add=s=>{objs.push(s);return objs.length-1;};
+      const imgIds=images.map(im=>[im.name,add(`<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.data.length} >>\nstream\n${im.data}\nendstream`)]);
+      const pageIds=pages.map(content=>{const cid=add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);const used=imgIds.filter(([n])=>content.includes('/'+n+' Do'));return add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${used.map(([n,id])=>'/'+n+' '+id+' 0 R').join(' ')} >> >> /Contents ${cid} 0 R >>`);});
+      objs[2]=`<< /Type /Pages /Count ${pageIds.length} /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] >>`;
+      const parts=[],offsets=[0];let length=0;function push(s){const bytes=Uint8Array.from(s,c=>c.charCodeAt(0)&255);parts.push(bytes);length+=bytes.length;}
+      push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');for(let i=1;i<objs.length;i++){offsets.push(length);push(i+' 0 obj\n'+objs[i]+'\nendobj\n');}const xref=length;push('xref\n0 '+objs.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+objs.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+      return new File(parts,`Report - ${p.label}.pdf`,{type:'application/pdf'});
+    }
+    function pdfCanShare(file){try{return typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch(e){return false;}}
+    function pdfStatus(message){document.getElementById('pdfSaveStatus').textContent=message;}
+    function downloadPeriodPdf(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);pdfStatus('Download avviato. Controlla File > Download oppure la cartella scelta dal browser.');}
+    function exportCurrentPeriodPdf(periodOverride,forceDownload=false){
+      try{const p=periodOverride||currentPeriod(),file=buildPeriodPdf(p);if(!forceDownload&&pdfCanShare(file)){
+        // Invoke directly in the click handler to retain iOS user activation.
+        navigator.share({files:[file]}).then(()=>pdfStatus('Condivisione terminata. Se hai scelto Salva su File, il PDF è nella cartella selezionata.')).catch(err=>pdfStatus(err?.name==='AbortError'?'Salvataggio annullato. Puoi riprovare.':'Condivisione non disponibile. Usa Scarica direttamente.'));
+      }else downloadPeriodPdf(file);
+      }catch(e){console.error('PDF export',e);pdfStatus('Impossibile generare il PDF. Riprova.');}
     }
 
 
@@ -2810,10 +2794,10 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       const years=[...new Set([cp.labelYear,getPeriod(new Date()).labelYear,...state.movements.filter(m=>v44ValidDate(m.date)).map(m=>getPeriod(toDate(m.date)).labelYear),...Object.keys(state.settings.decemberPaydays||{}).map(Number)])].sort((a,b)=>b-a);
       y.innerHTML=years.map(v=>`<option value="${v}">${v}</option>`).join('');y.value=String(cp.labelYear);
       m.innerHTML=monthNames.map((name,i)=>`<option value="${i}">${name}</option>`).join('');m.value=String(cp.labelMonth);
-      v45UpdatePdfRange();const modal=document.getElementById('pdfExportModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+      v45UpdatePdfRange();pdfStatus('Su iPhone scegli Salva su File nel menu di condivisione.');const modal=document.getElementById('pdfExportModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');
     }
     function closePdfExportModal(){const modal=document.getElementById('pdfExportModal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
-    function confirmPdfExport(){const p=v45PdfPeriod();closePdfExportModal();exportCurrentPeriodPdf(p);}
+    function confirmPdfExport(){exportCurrentPeriodPdf(v45PdfPeriod());}
     let v45DecemberYear=null;
     function v45DecemberPreview(){const val=document.getElementById('v45DecemberDate').value;const preview=document.getElementById('v45DecemberPreview');if(!v44ValidDate(val)||!val.startsWith(v45DecemberYear+'-12-')){preview.textContent='Scegli un giorno di dicembre.';return;}const end=addDays(toDate(val),-1);preview.textContent='Fine dicembre: '+formatDate(end)+' · Inizio gennaio: '+formatDate(toDate(val));}
     function v45OpenDecember(){const p=currentPeriod();if(p.labelMonth!==11)return;v45DecemberYear=p.labelYear;const input=document.getElementById('v45DecemberDate');input.min=v45DecemberYear+'-12-01';input.max=v45DecemberYear+'-12-31';input.value=dateKey(payday(v45DecemberYear,11));v45DecemberPreview();const modal=document.getElementById('v45DecemberModal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
@@ -3119,8 +3103,8 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     }
     function inPeriod(m,period){const d=toDate(m.date);return d>=period.start && d<=period.end}
     function currentPeriod(){return getPeriod(toDate(state.periodDate || state.selectedDate || todayKey()))}
-    function currentMovements(){const p=currentPeriod();return state.movements.filter(m=>inPeriod(m,p))}
-    function movementsForPeriod(period){return state.movements.filter(m=>inPeriod(m,period))}
+    function currentMovements(){return movementsForPeriod(currentPeriod())}
+    function movementsForPeriod(period){const start=dateKey(period.start),end=dateKey(period.end);return state.movements.filter(m=>typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)?m.date>=start&&m.date<=end:inPeriod(m,period))}
     function totalsForPeriod(period){
       const ms=movementsForPeriod(period);
       const entrate=sum(ms.filter(m=>m.type==='entrata'));
@@ -3129,11 +3113,11 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       return {entrate,extra,uscite,saldo:entrate-uscite};
     }
     function budgetRowsForPeriod(period){
-      const t=totalsForPeriod(period);
-      const ms=movementsForPeriod(period).filter(m=>m.type==='uscita');
+      let income=0;const byCategory=new Map();
+      for(const m of movementsForPeriod(period)){const amount=Number(m.amount)||0;if(m.type==='entrata')income+=amount;else if(m.type==='uscita')byCategory.set(m.category,(byCategory.get(m.category)||0)+amount);}
       return state.categories.filter(c=>c.type==='uscita').map(c=>{
-        const spent=sum(ms.filter(m=>m.category===c.name));
-        const max=t.entrate*((Number(c.budget)||0)/100);
+        const spent=byCategory.get(c.name)||0;
+        const max=income*((Number(c.budget)||0)/100);
         const residual=max-spent;
         const pct=max>0?spent/max*100:(spent>0?999:0);
         return {...c,spent,max,residual,pct,out:residual<0};
@@ -3146,9 +3130,8 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     function activeCategories(type){return state.categories.filter(c=>c.type===type).sort(byAlpha)}
 
     function renderAll(){
-      v44RefreshRecurring();renderPeriod(); renderCategorySelects(); renderDashboard(); renderMovements(); renderBudget(); renderCategories();
-      syncActiveTabUI(); if(activeTab==='menu')renderDrawerContent(document.getElementById('sideMenu').dataset.panel||'quick');
-      if(activeTab==='analysis') setTimeout(drawCharts,60);
+      v44RefreshRecurring();renderPeriod();renderCategorySelects();renderActiveView();syncActiveTabUI();
+      if(activeTab==='analysis')setTimeout(drawCharts,60);
     }
     function renderPeriod(){
       const p=currentPeriod();
@@ -3200,9 +3183,12 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     }
     function renderFinancialIntelligence(){const host=document.getElementById('financialIntelligence');host.innerHTML=buildFinancialIntelligence().map(r=>`<div class="intelligence-row ${r.kind}"><span class="intelligence-icon" aria-hidden="true">${r.icon}</span><div><strong>${escapeHtml(r.title)}</strong><p>${escapeHtml(r.body)}</p></div></div>`).join('');}
 
+    let v452IntelligenceToken=0;
+    function v452ScheduleIntelligence(){const token=++v452IntelligenceToken;const work=()=>{if(token===v452IntelligenceToken&&activeTab==='home'&&!document.hidden)renderFinancialIntelligence();};requestAnimationFrame(()=>setTimeout(work,0));}
+    function renderActiveView(){if(activeTab==='home')renderDashboard();else if(activeTab==='movements')renderMovements();else if(activeTab==='analysis')renderBudget();else if(activeTab==='categories')renderCategories();else if(activeTab==='menu')renderDrawerContent(document.getElementById('sideMenu').dataset.panel||'quick');}
     function renderDashboard(){
       const t=totals(),p=currentPeriod();
-      renderFinancialIntelligence();
+      v452ScheduleIntelligence();
       const oldHeroFill=parseFloat(document.querySelector('#dashboardStats .hero-track i')?.style.width||'0');
       const oldAmounts=[...document.querySelectorAll("#dashboardStats .hero-saldo strong,#dashboardStats .hero-flow strong")].map(el=>el.textContent);
       const ratio=t.entrate>0?t.uscite/t.entrate*100:0;
@@ -3496,10 +3482,10 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       const previousTab=activeTab;
       activeTab=['home','analysis','movements','categories','menu'].includes(tab)?tab:'home';
       state.activeTab=activeTab;
-      if(activeTab==='movements' && previousTab!==activeTab){state.movementsOpen=true;renderMovements();}
+      if(activeTab==='movements' && previousTab!==activeTab){state.movementsOpen=true;}
       saveState();
       syncActiveTabUI(previousTab);
-      if(activeTab==='home')renderDashboard(); if(activeTab==='analysis') setTimeout(drawCharts,80); if(activeTab==='menu')renderDrawerContent(document.getElementById('sideMenu').dataset.panel||'quick');
+      renderActiveView(); if(activeTab==='analysis')setTimeout(drawCharts,80);
       if(scroll) window.scrollTo({top:0,behavior:'smooth'});
     }
     let chartFrame=0;
@@ -3845,9 +3831,8 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
       }
       downloadCompleteBackup();
       setTimeout(()=>{
-        localStorage.removeItem(STORAGE_KEY);
         state=emptyCleanState();
-        saveState();
+        v452Save(state,true);
         applyTheme('light');
         closeWipeAllModal();
         closeSettings();
@@ -4240,6 +4225,7 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     document.getElementById('exportPdfBtn').addEventListener('click',openPdfExportModal);
     document.getElementById('cancelPdfExport').addEventListener('click',closePdfExportModal);
     document.getElementById('confirmPdfExport').addEventListener('click',confirmPdfExport);
+    document.getElementById('downloadPdfDirect').addEventListener('click',()=>exportCurrentPeriodPdf(v45PdfPeriod(),true));
     document.getElementById('pdfExportModal').addEventListener('click',e=>{if(e.target.id==='pdfExportModal')closePdfExportModal()});
     document.getElementById('backupJson').addEventListener('click',()=>downloadCompleteBackup('backup_completo_tracking_spese'));
     document.getElementById('wipeAllBtn').addEventListener('click',openWipeAllModal);
@@ -4258,6 +4244,7 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     document.getElementById('dashboardStats').addEventListener('click',e=>{if(!e.target.closest('#v41BalanceEye'))return;state.settings.hideHomeBalance=!state.settings.hideHomeBalance;saveState();renderDashboard();document.getElementById('v41BalanceEye')?.focus({preventScroll:true});});
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(state.settings.themeMode==='auto'){applyTheme(state.theme);saveState();}});
     document.getElementById('v40SaveSummary').addEventListener('click',v40SaveSelected);
+    document.getElementById('v452ShareBackup').addEventListener('click',async()=>{const now=new Date();const data=JSON.stringify(state,null,2);const name=`Backup - ${formatDate(now).replaceAll('/','-')}.json`;const file=new File([data],name,{type:'application/json'});try{if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});state.settings.lastBackupAt=now.toISOString();saveState();syncV40Controls();}else downloadCompleteBackup();}catch(e){if(e.name!=='AbortError')downloadCompleteBackup();}});
     document.getElementById('v40Integrity').addEventListener('click',()=>{const p=v40Integrity();showAppPopup(p.length?'Controllo: '+p.join('; ')+'. Nessun dato modificato.':`Nessuna anomalia rilevata nei controlli di date, importi, ID e categorie. ${state.movements.length} movimenti, ${state.categories.length} categorie.`);});
     document.getElementById('v40Offline').addEventListener('click',v40OfflineCheck);
     const v40Drawer=document.getElementById('drawerContent');
@@ -4266,22 +4253,18 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
     v40Drawer.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v41Month!==undefined){const i=Number(b.dataset.v41Month),year=Number(b.dataset.v41Year);v40Drawer.querySelectorAll('[data-v41-month]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});document.getElementById('v41AnnualDetail').innerHTML=v41AnnualDetail(v40Annual(year),year,i);return;}if(b.dataset.v41Edit){const r=state.settings.recurringExpenses.find(x=>x.id===b.dataset.v41Edit);if(!r)return;document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm(r);const editor=document.getElementById('v41RecurringEditor');editor.open=true;editor.scrollIntoView({block:'nearest'});return;}if(b.hasAttribute('data-v41-cancel-edit')){document.getElementById('v41RecurringFormHost').innerHTML=v41RecurringForm();return;}if(b.dataset.v40Remove){const k=b.dataset.v40Remove;if(!['savedSummaries','recurringExpenses','personalGoals'].includes(k))return;if(!await confirmInApp('Eliminare questo elemento? I movimenti contabili rimangono invariati.'))return;state.settings[k]=state.settings[k].filter(x=>x.id!==b.dataset.id);saveState();renderDrawerContent({savedSummaries:'summaries',recurringExpenses:'recurring',personalGoals:'goals'}[k]);}});
 
     let v40HeaderScrolled=false;function syncV40Header(){const next=(window.scrollY||0)>8;if(next!==v40HeaderScrolled){v40HeaderScrolled=next;document.body.classList.toggle('header-scrolled',next);}}window.addEventListener('scroll',syncV40Header,{passive:true});window.addEventListener('pageshow',syncV40Header);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMonthlyBackupReminder();});syncV40Header();
-    // All'apertura dell'app porta sempre il riferimento alla data odierna.
-    state.selectedDate = todayKey();
-    state.periodDate = todayKey();
-    saveState();
-    renderAll();
-    const categoryDetailsEl=document.getElementById('categoryDetails');
-    if(categoryDetailsEl) categoryDetailsEl.open=false;
-    updateCategoryDetailsLabel();
-    resetHomeDefaults(true);
-    syncSettingsControls();
-    activeTab='home';
-    state.activeTab='home';
-    saveState();
-    setTab('home',false);
-    checkMonthlyBackupReminder();
-    window.addEventListener('pageshow',v44RecurringTick);window.addEventListener('focus',v44RecurringTick);document.addEventListener('visibilitychange',()=>{if(!document.hidden)v44RecurringTick();});setInterval(v44RecurringTick,15000);setTimeout(v44RecurringTick,1000);
+    function v452Home(){state.selectedDate=todayKey();state.periodDate=todayKey();activeTab='home';state.activeTab='home';applyTheme(state.theme||'light');renderPeriod();resetHomeDefaults(true);syncActiveTabUI();renderDashboard();updateCategoryDetailsLabel();}
+    function v452FinishBoot(reuseHome=false){v452Ready=true;const changed=v44RefreshRecurring();if(!reuseHome||changed)v452Home();saveState();document.body.classList.remove('v452-starting');document.getElementById('v452Recovery').hidden=true;v452Status();syncSettingsControls();if(v452Notice)showAppPopup(v452Notice);checkMonthlyBackupReminder();window.addEventListener('pageshow',v44RecurringTick);window.addEventListener('focus',()=>{v44RecurringTick();if(v452Record&&!v452MirrorOK)v452QueueMirror(v452Record);});document.addEventListener('visibilitychange',()=>{if(!document.hidden){v44RecurringTick();if(activeTab==='home')v452ScheduleIntelligence();}});setInterval(v44RecurringTick,15000);setTimeout(v44RecurringTick,1000);setTimeout(v452Persistence,500);}
+    async function v452Boot(){let copies=[],readOK=false;try{copies=await v452ReadMirror();readOK=true;}catch{}const local=v452InitialLocal;const mirror=copies.filter(v452ValidRecord).sort((a,b)=>b.revision-a.revision)[0]||null;const hadMirror=copies.some(Boolean);let chosen=local;
+      if(mirror&&(!local||(!local.legacy&&mirror.revision>local.revision)||(local.legacy&&JSON.parse(local.payload).movements.length===0&&JSON.parse(mirror.payload).movements.length>0))){chosen=mirror;v452Notice='Dati ripristinati automaticamente dalla copia locale di sicurezza. Controlla i movimenti e salva un backup JSON esterno.';}
+      if(!chosen&&(!readOK||!v452LocalReadOK||v452Raw!==null||hadMirror)){document.getElementById('v452Recovery').classList.remove('v452-transparent');v452BootError='Non è stato possibile verificare un archivio valido. Nessun dato è stato sovrascritto. Riprova oppure importa il tuo backup JSON.';document.getElementById('v452RecoveryText').textContent=v452BootError;document.getElementById('v452RecoveryActions').hidden=false;return;}
+      if(chosen){if(chosen!==local){try{state=v452Normalize(chosen.payload);}catch{document.getElementById('v452Recovery').classList.remove('v452-transparent');document.getElementById('v452RecoveryText').textContent='Copia non leggibile. Importa un backup JSON.';document.getElementById('v452RecoveryActions').hidden=false;return;}}v452Record=chosen.revision?chosen:null;v452LocalOK=chosen===local;v452MirrorOK=!!mirror&&mirror.hash===chosen.hash&&mirror.revision===chosen.revision;if(v452Record&&!v452LocalOK)v452WriteLocal(v452Record);}
+      const generation=v452Generation;v452FinishBoot(chosen===local&&!!local);if(v452Record&&!v452MirrorOK&&generation===v452Generation)v452QueueMirror(v452Record);
+    }
+    document.getElementById('v452Retry').addEventListener('click',()=>location.reload());
+    document.getElementById('v452RecoveryFile').addEventListener('change',async e=>{try{const f=e.target.files[0];if(!f)return;state=normalizeImportedBackup(JSON.parse(await f.text()));v452Ready=true;v452Save(state);v452Notice='Backup importato correttamente.';v452FinishBoot();}catch{document.getElementById('v452RecoveryText').textContent='Backup non valido. Nessun archivio sovrascritto.';}});
+    document.getElementById('v452New').addEventListener('click',()=>{if(!confirm('Avviare un nuovo archivio vuoto? I dati precedenti potrebbero non essere recuperabili.'))return;state=defaultState();v452Ready=true;v452Save(state,true);v452FinishBoot();});
+    document.body.classList.add('v452-starting');document.getElementById('v452Recovery').hidden=false;if(v452InitialLocal){v452Home();document.getElementById('v452Recovery').classList.add('v452-transparent');}v452Boot();
     /* PIN rimosso */
   </script>
 
@@ -4290,40 +4273,9 @@ body.rev3 #v45DecemberForm button{width:100%;min-height:44px;white-space:normal;
   </script>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      (async () => {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        let firstControlReloaded = false;
-
-        if (!hadController) {
-          navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (firstControlReloaded) return;
-            firstControlReloaded = true;
-            if (!sessionStorage.getItem('tracciatore-spese-revamp-first-control-v4.5')) {
-              sessionStorage.setItem('tracciatore-spese-revamp-first-control-v4.5', '1');
-              location.reload();
-            }
-          });
-        }
-
-        try {
-          const registration = await navigator.serviceWorker.register('./sw.js', {
-            scope: './',
-            updateViaCache: 'none'
-          });
-          if(navigator.onLine) await registration.update().catch(()=>{});
-          await navigator.serviceWorker.ready;
-
-          if (!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v45')) {
-            localStorage.setItem('tracciatore-spese-revamp-offline-ready-v45', '1');
-            if (typeof showToast === 'function') showToast('App pronta anche senza connessione');
-          }
-        } catch (error) {
-          if (typeof showToast === 'function' && navigator.onLine) {
-            showToast('Installazione modalità offline non completata');
-          }
-        }
-      })();
+    if(navigator.serviceWorker){
+      const setup=async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});if(navigator.onLine)reg.update().catch(()=>{});await navigator.serviceWorker.ready;const cache=await caches.open('tracking-spese-next-revamp-v452');const cached=await cache.match(new URL('./index.html',location.href).href);if(cached?.ok&&!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v452')){localStorage.setItem('tracciatore-spese-revamp-offline-ready-v452','1');showToast('App pronta anche senza connessione');}}catch{if(navigator.onLine)showToast('Modalità offline non ancora verificata');}};
+      requestAnimationFrame(()=>setTimeout(setup,100));
     }
     window.addEventListener('offline', () => {
       if (typeof showToast === 'function') showToast('Modalità offline attiva');
