@@ -1,3 +1,15 @@
+AGGIORNAMENTO v4.7.2 — Adaptive Neon Glass
+- Partenza dalla v4.7.1; dashboard invariata salvo bordo luminoso dinamico. Verde sotto l’80% del limite di spesa (entrate registrate meno target); arancione dall’80% fino a prima del 100%; rosso al 100% esatto o oltre, oppure se le entrate non bastano a coprire il target. Argento neutro se la privacy è attiva, il target non è impostato o il periodo non contiene entrate/uscite. Confronti in centesimi. Nessuna previsione di entrate future.
+- Animazione CSS, luce lungo il perimetro in 8 secondi, sospesa fuori vista o quando la pagina è nascosta; rispetta la riduzione del movimento. Nessuna nuova impostazione, nessun accesso aggiuntivo al database in avvio; usa i totali già calcolati dalla Home. Apertura silenziosa della v4.7.1 conservata.
+- Test Chromium 393 × 852 e 360 px, dati dimostrativi e I/O simulato: soglie esatte, modifica target, privacy, nuovo movimento, cambio periodo, navigazione, animazione fuori vista, riduzione movimento, tema scuro, download PDF e JSON. Nessun errore JavaScript nelle prove completate. Benchmark 7 avvii per versione con 4.000 movimenti: mediana lettura simulata → Home 32.9 ms (v4.7.1), 32.3 ms (v4.7.2); fase Home 9.0 e 9.2 ms. Non misura I/O reale né il tempo complessivo su iPhone. Da verificare Safari reale, cache e consumo batteria.
+- Stesso database, schema, backup e funzioni. Cache v4.7.2. Prima di aggiornare salva il JSON esterno su iCloud Drive. Carica tutti i file nello stesso repository, apri ?v=4.7.2, chiudi e riapri la PWA. Non cancellare i dati web.
+
+AGGIORNAMENTO v4.7.1 — Silent Fast Launch
+- Verifica archivio silenziosa durante l’avvio normale; schermata di recupero visibile soltanto in caso di errore. Nessun dato mostrato o modificabile prima della validazione.
+- Controlli delle tre copie mantenuti, con riuso della verifica solo per record identici; eliminazione delle scritture iniziali dovute esclusivamente alla navigazione; analisi intelligente differita dopo la Home.
+- Stesso database, schema, backup e funzioni v4.7. Cache versionata v4.7.1.
+- Test Chromium 393 × 852 con letture e scritture simulate: avvio normale, verifica invisibile, replica valida, tutte le copie danneggiate, navigazione e Bento Grid. Prova di esportazione aggiuntiva interrotta da timeout. Verificare su iPhone reale. Prima di aggiornare esportare un backup esterno.
+
 AGGIORNAMENTO v4.7 — Financial Intelligence 2.0
 - Analisi intelligente con sei schede Bento Grid espandibili una alla volta, Smart Advisor, disponibilità giornaliera e previsione finanziaria; calcoli locali e rispetto della privacy del saldo.
 - Previsioni indicative, non garanzie; le ricorrenze non vengono registrate automaticamente come movimenti.
