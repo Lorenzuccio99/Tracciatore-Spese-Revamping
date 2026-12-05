@@ -1,3 +1,15 @@
+TRACCIATORE SPESE REVAMPING – v4.7.3 Instant Launch
+
+- Base v4.7.2. Archivio IndexedDB, schema, chiave e formato backup invariati.
+- Avvio: lettura prioritaria del registro principale e metadati in una transazione coerente; Home mostrata solo con dati verificati. Interazioni sospese fino al completamento del controllo delle copie. Recupero completo in caso di anomalie.
+- Copie identiche confrontate record per record con il registro verificato; le copie differenti sono validate come prima.
+- Unica selezione dei movimenti nella Home; eliminato il round-trip JSON dei dati già decodificati. Importi iniziali subito visibili, animazioni nei cambi successivi invariate; neon e Analisi intelligente dopo l'avvio. Aggiornamento service worker differito.
+- Cache v473, avvio cache-first invariato. Nessuna cancellazione dello storage finanziario.
+- Test Chromium 393x852, archivi e service worker simulati per limiti dell'ambiente; download JSON/PDF e interfaccia effettivi. Recuperi e migrazione fallita verificati in simulazione. Resta necessario il collaudo sul dispositivo Safari/iOS.
+- Prima di aggiornare salvare un backup JSON esterno. Caricare tutti i file estratti, non il backup personale. Non cancellare i dati dei siti web.
+
+STORICO PRECEDENTE
+
 AGGIORNAMENTO v4.7.2 — Adaptive Neon Glass
 - Partenza dalla v4.7.1; dashboard invariata salvo bordo luminoso dinamico. Verde sotto l’80% del limite di spesa (entrate registrate meno target); arancione dall’80% fino a prima del 100%; rosso al 100% esatto o oltre, oppure se le entrate non bastano a coprire il target. Argento neutro se la privacy è attiva, il target non è impostato o il periodo non contiene entrate/uscite. Confronti in centesimi. Nessuna previsione di entrate future.
 - Animazione CSS, luce lungo il perimetro in 8 secondi, sospesa fuori vista o quando la pagina è nascosta; rispetta la riduzione del movimento. Nessuna nuova impostazione, nessun accesso aggiuntivo al database in avvio; usa i totali già calcolati dalla Home. Apertura silenziosa della v4.7.1 conservata.
