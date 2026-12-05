@@ -1956,8 +1956,28 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
 @media(prefers-reduced-motion:reduce){body.rev3 .v472-neon .neon-glint{animation:none;opacity:0;}}
 </style>
 <style id="v473-startup">body.v473-checking .shell,body.v473-checking #bottomNav{pointer-events:none!important}body.v473-checking .neon-glint{animation-play-state:paused!important}</style>
+<style id="v474-compact-entry">
+body.rev3 #home #entryModal #movementEntry>.card-title{padding:5px 13px 0!important;margin:0!important;min-height:44px!important;align-items:center!important;}
+body.rev3 #home #entryModal #entryTitle{font-size:18px!important;line-height:1.15!important;}
+body.rev3 #home #entryModal .entry-scroll{padding:0 13px 12px!important;}
+body.rev3 #home #entryModal .entry-types{margin:0 0 3px!important;gap:6px!important;}
+body.rev3 #home #entryModal .entry-types button{height:44px!important;min-height:44px!important;padding:0 8px!important;}
+body.rev3 #home #entryModal #movementForm{display:grid!important;gap:5px!important;margin:0!important;}
+body.rev3 #home #entryModal #movementEntry .fields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;margin:0!important;}
+body.rev3 #home #entryModal #movementEntry .fields.bottom{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 8px!important;margin:0!important;}
+body.rev3 #home #entryModal #movementEntry .field{min-width:0!important;margin:0!important;gap:2px!important;padding:0!important;}
+body.rev3 #home #entryModal #movementEntry .field label{font-size:11px!important;line-height:1.1!important;margin:0!important;}
+body.rev3 #home #entryModal #movementEntry .inline-amount label,body.rev3 #home #entryModal #movementEntry label[for="mDesc"]{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap;}
+body.rev3 #home #entryModal #movementEntry .inline-amount #mAmount{height:44px!important;min-height:44px!important;font-size:28px!important;padding:0 8px!important;}
+body.rev3 #home #entryModal #movementEntry .input,body.rev3 #home #entryModal #movementEntry .select{width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;min-height:44px!important;padding:0 9px!important;font-size:16px!important;}
+body.rev3 #home #entryModal #movementEntry #mDate{display:block!important;text-align:left!important;}
+body.rev3 #home #entryModal #movementEntry .fields.bottom>div:last-child{grid-column:1/-1!important;margin:0!important;gap:6px!important;}
+body.rev3 #home #entryModal #movementEntry #saveMovement,body.rev3 #home #entryModal #movementEntry #cancelEdit{height:44px!important;min-height:44px!important;font-size:14px!important;padding:0 9px!important;}
+body.rev3 #home #entryModal #movementEntry #saveMovement:disabled{opacity:.6!important;}
+body.rev3 #v474VersionInfo{font-size:10px;line-height:1.5;color:var(--muted);text-align:center;margin:15px 0 4px;overflow-wrap:anywhere;}
+</style>
 </head>
-<body data-app-version="4.7.3" class="rev3 v452-starting"><div id="v46WriteBanner" hidden role="status" aria-live="polite"><span id="v46WriteText"></span><button type="button" id="v46RetrySave" class="secondary">Riprova salvataggio</button></div>
+<body data-app-version="4.7.4" class="rev3 v452-starting"><div id="v46WriteBanner" hidden role="status" aria-live="polite"><span id="v46WriteText"></span><button type="button" id="v46RetrySave" class="secondary">Riprova salvataggio</button></div>
 <div id="v452Recovery" class="v452-transparent" role="dialog" aria-label="Verifica archivio" hidden><div class="v452-recovery-card"><strong>Verifica archivio locale</strong><p id="v452RecoveryText">Controllo delle copie di sicurezza…</p><div id="v452RecoveryActions" hidden><button type="button" class="secondary" id="v452Retry">Riprova</button><label class="secondary" for="v452RecoveryFile">Importa backup JSON</label><input id="v452RecoveryFile" type="file" accept=".json,application/json"><button type="button" class="secondary" id="v452New">Avvia nuovo archivio</button></div></div></div>
   <div id="revampBackdrop" aria-hidden="true"></div>
   <div class="shell">
@@ -1992,7 +2012,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
             <div class="card-title"><div><h2 id="entryTitle">Nuovo Movimento</h2></div><button class="icon-btn" type="button" id="entryClose" aria-label="Chiudi inserimento">×</button></div><div class="entry-scroll"><span class="pill blue" id="modePill">Nuovo</span><div class="entry-types" aria-label="Tipo movimento"><button type="button" data-entry-type="uscita">↘ Uscita</button><button type="button" data-entry-type="entrata">↗ Entrata</button></div>
             <form id="movementForm">
               <input type="hidden" id="editId" />
-              <div class="fields"><div class="field inline-amount"><label for="mAmount">Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0.00 €" required /></div><div class="field"><label for="mDesc">Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Es. Stipendio, Spesa coop..." /></div></div>
+              <div class="fields"><div class="field inline-amount"><label for="mAmount">Importo</label><input class="input" type="text" inputmode="decimal" id="mAmount" placeholder="0.00 €" required /></div><div class="field"><label for="mDesc">Descrizione</label><input class="input" type="text" id="mDesc" placeholder="Descrizione (facoltativa)" /></div></div>
               <div class="fields bottom">
                 <div class="field entry-native-type"><label>Tipo</label><select class="select" id="mType"><option value="uscita" selected>Uscita</option><option value="entrata">Entrata</option></select></div>
                 <div class="field">
@@ -2224,7 +2244,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
 <small>Elimina tutti i dati locali dell'app. Prima della cancellazione verrà scaricato automaticamente un backup completo JSON.</small>
 </div>
 <button class="wipe-btn" id="wipeAllBtn" type="button">Elimina tutto</button>
-</div></div></section><input accept="application/json" hidden="" id="importFile" type="file"/></div></section></div>
+</div></div></section><div id="v474VersionInfo"><div>Tracciatore Spese · <span id="v474CodeVersion"></span></div><div id="v474CacheVersion">Cache: non verificata</div></div><input accept="application/json" hidden="" id="importFile" type="file"/></div></section></div>
 
   <div class="modal-backdrop" id="messageModal" aria-hidden="true">
     <section class="settings-sheet validation-sheet" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
@@ -2455,7 +2475,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
     }
     function v40SaveSelected(){const items=selectedExpenseMovements().map(m=>({id:m.id,desc:m.desc,category:m.category,date:m.date,amount:m.amount}));if(!items.length)return;showAppPopup('Assegna un nome a questo riepilogo.');document.getElementById('messageModalTitle').textContent='Salva riepilogo';const input=document.createElement('input');input.id='v40SummaryName';input.className='input';input.placeholder='Es. Viaggio Vienna';input.maxLength=100;input.setAttribute('aria-label','Nome riepilogo');document.getElementById('messageModalText').after(input);document.getElementById('messageModalCancel').hidden=false;document.getElementById('messageModalOk').textContent='Salva';pendingAppConfirmation=accepted=>{const name=input.value.trim();input.remove();if(!accepted)return;if(!name){showAppPopup('Inserisci un nome per il riepilogo.');return;}state.settings.savedSummaries.push({id:uid(),name,createdAt:new Date().toISOString(),items});saveState();movementSelectionMode=false;selectedExpenseIds.clear();renderMovements();showToast('Riepilogo salvato nel Menu rapido');};}
     function v40Integrity(){const problems=[];const ids=new Set(),cats=new Set(state.categories.map(c=>c.type+'|'+c.name));for(const m of state.movements){if(ids.has(m.id))problems.push('ID movimento duplicato');ids.add(m.id);if(!Number.isFinite(Number(m.amount))||Number(m.amount)<0)problems.push('Importo non valido');if(!cats.has(m.type+'|'+m.category))problems.push('Categoria non associata');if(!/^\d{4}-\d{2}-\d{2}$/.test(m.date)||!Number.isFinite(Date.parse(m.date))||dateKey(toDate(m.date))!==m.date)problems.push('Data non valida');}return [...new Set(problems)];}
-    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v473');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
+    async function v40OfflineCheck(){const el=document.getElementById('v40OfflineStatus');el.textContent='Verifica in corso…';try{if(!navigator.serviceWorker||!window.caches)throw Error();const reg=await navigator.serviceWorker.getRegistration();const controlled=!!navigator.serviceWorker.controller;const cache=await caches.open('tracking-spese-next-revamp-v474');const cached=await cache.match(new URL('./index.html',location.href).href);el.textContent=reg?.active&&controlled&&cached?.ok?'App installata e pagina presente nella cache. Prova in modalità aereo per conferma.':'Modalità offline non ancora verificata: apri online e riprova.';}catch{el.textContent='Verifica offline non disponibile in questo contesto.';}}
 
     function v452Hash(text){let h=2166136261;for(let i=0;i<text.length;i++)h=Math.imul(h^text.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');}
     function v452Shape(x){return !!x&&typeof x==='object'&&Array.isArray(x.movements)&&Array.isArray(x.categories)&&x.categories.every(c=>c&&typeof c==='object'&&typeof c.name==='string')&&x.movements.every(m=>m&&typeof m==='object'&&typeof m.date==='string'&&Number.isFinite(Number(m.amount))&&typeof m.category==='string');}
@@ -4006,7 +4026,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
       panel.classList.add('expanded');panel.setAttribute('aria-hidden','false');panel.inert=false;
       document.getElementById('navAdd').setAttribute('aria-expanded','true');
       document.getElementById('entryTitle').textContent=editing?'Modifica Movimento':'Nuovo Movimento';updateEntryVisual();
-      requestAnimationFrame(()=>{if(panel.classList.contains('expanded')&&activeTab==='home')panel.scrollIntoView({block:'start',behavior:v40ReducedMotion()?'auto':'smooth'});});
+      requestAnimationFrame(()=>{if(!panel.classList.contains('expanded')||activeTab!=='home')return;const hero=document.querySelector('#home .balance-panel');const b=hero?.getBoundingClientRect();const top=document.querySelector('.sticky-head')?.getBoundingClientRect().bottom||0;if(editing)panel.scrollIntoView({block:'nearest',behavior:v40ReducedMotion()?'auto':'smooth'});else if(b&&b.top<top-4)window.scrollTo({top:0,behavior:v40ReducedMotion()?'auto':'smooth'});});
     }
     function closeEntry(){
       const panel=document.getElementById('entryModal'),wasOpen=panel.classList.contains('expanded');
@@ -4016,7 +4036,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
       if(wasOpen){panel.classList.remove('expanded');panel.classList.add('closing');clearTimeout(inlineCloseTimer);inlineCloseTimer=setTimeout(()=>panel.classList.remove('closing'),v40ReducedMotion()?0:180);}
       const back=inlineReturnTab;inlineReturnTab=null;if(back&&activeTab==='home')setTab(back);else if(wasOpen&&activeTab==='home')window.scrollTo({top:0,behavior:v40ReducedMotion()?'auto':'smooth'});syncMovementScrollLock();
     }
-    function cancelEntry(){document.getElementById('cancelEdit').click();}
+    function cancelEntry(){if(!v474Submitting)document.getElementById('cancelEdit').click();}
     document.getElementById('navAdd').addEventListener('click',()=>{if(activeTab==='home'&&document.getElementById('entryModal').classList.contains('expanded'))cancelEntry();else openEntry();});
     document.getElementById('entryClose').addEventListener('click',cancelEntry);
     document.getElementById('entryModal').inert=true;
@@ -4026,16 +4046,29 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
     document.getElementById('homeMovementsLink').addEventListener('click',()=>setTab('movements'));
     document.getElementById('typeChips').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.getElementById('filterType').value=b.dataset.filter;renderMovements()});
     document.getElementById('movementList').addEventListener('click',e=>{const card=e.target.closest('[data-movement-id]');if(!card)return;const id=card.dataset.movementId;const action=e.target.closest('[data-move-action]');if(action){if(action.dataset.moveAction==='edit')editMovement(id);else confirmInApp('Eliminare questo movimento?').then(yes=>{if(yes)deleteMovement(id)});return;}const row=e.target.closest('.movement-row-button');if(!row)return;if(movementSelectionMode){toggleMovementExpenseSelection(id,e);return;}const actions=card.querySelector('.move-actions');actions.hidden=!actions.hidden;row.setAttribute('aria-expanded',String(!actions.hidden));});
+    let v474Submitting=false;
     document.getElementById('movementForm').addEventListener('submit',async e=>{
-      e.preventDefault(); const id=document.getElementById('editId').value;
-      const descValue=document.getElementById('mDesc').value.trim();
-      const amountRaw=document.getElementById('mAmount').value.trim();
-      if(/[a-zA-ZÀ-ÖØ-öø-ÿ]/.test(amountRaw)){showAppPopup('Non sono ammessi caratteri alfabetici');document.getElementById('mAmount').focus();return}
-      const existing=id?state.movements.find(x=>x.id===id):null;const m={id:id||uid(),date:document.getElementById('mDate').value,desc:descValue||'Movimento',amount:parseEuroInput(amountRaw),type:document.getElementById('mType').value,category:document.getElementById('mCategory').value,createdAt:existing?.createdAt||new Date().toISOString()};
-      if(id){state.movements=state.movements.map(x=>x.id===id?m:x)} else state.movements.push(m);
-      state.selectedDate=todayKey(); const committed=saveState(); e.target.reset(); e.target.classList.remove('editing'); document.getElementById('editId').value=''; document.getElementById('mType').value='uscita'; document.getElementById('saveMovement').textContent='+ Aggiungi movimento'; document.getElementById('cancelEdit').style.display='none'; document.getElementById('modePill').textContent='Nuovo'; renderAll(); resetHomeDefaults(true); closeEntry(); if(!await committed)return;showToast(id?'Movimento aggiornato':'Movimento aggiunto'); setTimeout(()=>{checkInternalNotifications(false);checkSavingsGoalNotification(false)},260);
+      e.preventDefault(); if(v474Submitting||!v452Ready||v46Error)return;
+      const form=e.target,id=document.getElementById('editId').value;
+      const descValue=document.getElementById('mDesc').value.trim(), amountInput=document.getElementById('mAmount');
+      const amountRaw=amountInput.value.trim().replace(/,/g,'.');
+      const amount=Number(amountRaw);
+      if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(amountRaw)||!Number.isFinite(amount)||amount<=0){showAppPopup('Inserisci un importo positivo con massimo due decimali.');amountInput.focus();return;}
+      const type=document.getElementById('mType').value,category=document.getElementById('mCategory').value;
+      const existing=id?state.movements.find(x=>x.id===id):null;const m={id:id||uid(),date:document.getElementById('mDate').value,desc:descValue||'Movimento',amount,type,category,createdAt:existing?.createdAt||new Date().toISOString()};
+      v474Submitting=true;const save=document.getElementById('saveMovement');save.disabled=true;form.inert=true;
+      if(id){state.movements=state.movements.map(x=>x.id===id?m:x)}else state.movements.push(m);
+      state.selectedDate=todayKey();const committed=saveState();
+      try{
+        const ok=await committed;
+        // Failed writes remain pending in memory for the existing Riprova mechanism; never add a duplicate by resubmitting this form.
+        form.reset();form.classList.remove('editing');document.getElementById('editId').value='';document.getElementById('mType').value=id?'uscita':type;
+        save.textContent='+ Aggiungi movimento';document.getElementById('cancelEdit').style.display='none';document.getElementById('modePill').textContent='Nuovo';
+        renderAll();if(id){resetHomeDefaults(true);closeEntry();}else{const sel=document.getElementById('mCategory');if([...sel.options].some(o=>o.value===category))sel.value=category;document.getElementById('mDate').value=todayKey();updateEntryVisual();if(document.getElementById('entryModal').contains(document.activeElement))document.activeElement.blur();}
+        if(ok){showToast(id?'Movimento aggiornato':'Movimento aggiunto');setTimeout(()=>{checkInternalNotifications(false);checkSavingsGoalNotification(false)},260);}
+      }finally{v474Submitting=false;save.disabled=false;form.inert=false;}
     });
-    document.getElementById('cancelEdit').addEventListener('click',()=>{const form=document.getElementById('movementForm');form.reset();form.classList.remove('editing');state.selectedDate=dateKey(new Date());document.getElementById('editId').value='';document.getElementById('saveMovement').textContent='+ Aggiungi movimento';document.getElementById('cancelEdit').style.display='none';document.getElementById('modePill').textContent='Nuovo';renderAll();resetHomeDefaults(true);closeEntry()});
+    document.getElementById('cancelEdit').addEventListener('click',()=>{if(v474Submitting)return;const form=document.getElementById('movementForm');form.reset();form.classList.remove('editing');state.selectedDate=dateKey(new Date());document.getElementById('editId').value='';document.getElementById('saveMovement').textContent='+ Aggiungi movimento';document.getElementById('cancelEdit').style.display='none';document.getElementById('modePill').textContent='Nuovo';renderAll();resetHomeDefaults(true);closeEntry()});
     document.getElementById('mType').addEventListener('change',()=>{renderCategorySelects();updateEntryVisual()});
     document.getElementById('mDate').addEventListener('change',e=>{state.selectedDate=e.target.value||todayKey()});
 
@@ -4043,7 +4076,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
     newCatNameInput.addEventListener('keydown',e=>{if(/^\d$/.test(e.key)){e.preventDefault();showAppPopup('Non sono ammessi caratteri numerici nel nome della categoria.')}});
     newCatNameInput.addEventListener('input',e=>{if(/\d/.test(e.target.value)){showAppPopup('Non sono ammessi caratteri numerici nel nome della categoria.');e.target.value=e.target.value.replace(/\d/g,'')}});
 
-    document.getElementById('mAmount').addEventListener('input',e=>{if(/[a-zA-ZÀ-ÖØ-öø-ÿ]/.test(e.target.value)){showAppPopup('Non sono ammessi caratteri alfabetici');e.target.value=e.target.value.replace(/[a-zA-ZÀ-ÖØ-öø-ÿ]/g,'')}});
+    document.getElementById('mAmount').addEventListener('input',e=>{const el=e.target,start=el.selectionStart,end=el.selectionEnd;const normalized=el.value.replace(/,/g,'.');if(normalized!==el.value){el.value=normalized;try{el.setSelectionRange(start,end);}catch{}}if(/[a-zA-ZÀ-ÖØ-öø-ÿ]/.test(el.value)){showAppPopup('Non sono ammessi caratteri alfabetici');el.value=el.value.replace(/[a-zA-ZÀ-ÖØ-öø-ÿ]/g,'');}});
     document.getElementById('messageModalOk').addEventListener('click',()=>closeAppPopup(true));
     document.getElementById('messageModalCancel').addEventListener('click',()=>closeAppPopup(false));
     document.getElementById('monthlyBackupYes').addEventListener('click',confirmMonthlyBackup);
@@ -4331,7 +4364,17 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
     document.getElementById('entryModal').addEventListener('focusout',queueEntryViewport);
     updateDialogViewport();
     const settingsModal=document.getElementById('settingsModal');
-    function openSettings(){document.body.classList.remove('movements-scroll-locked');syncSettingsControls();settingsModal.classList.add('open');settingsModal.setAttribute('aria-hidden','false');settingsModal.querySelector('.pref-body').scrollTop=0;}
+    async function v474RefreshVersion(){
+      const label=document.getElementById('v474CodeVersion'),out=document.getElementById('v474CacheVersion');label.textContent='v'+document.body.dataset.appVersion;out.textContent='Cache: verifica…';
+      try{const controller=navigator.serviceWorker?.controller;if(!controller||!window.caches){out.textContent='Cache: non verificata';return;}
+        const info=await new Promise(resolve=>{const channel=new MessageChannel();const timer=setTimeout(()=>{channel.port1.close();resolve(null);},900);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};try{controller.postMessage({type:'REVAMP_VERSION'},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}});
+        if(!info?.version||!info.cache){out.textContent='Cache: versione non verificata';return;}
+        if(!(await caches.keys()).includes(info.cache)){out.textContent='Cache: non disponibile';return;}
+        const cache=await caches.open(info.cache),r=await cache.match(new URL('./index.html',location.href).href);const html=r?.ok?await r.text():'';
+        const valid=html.includes('data-app-version="'+info.version+'"');out.textContent='Cache: '+(valid?'v'+info.version+(info.version===document.body.dataset.appVersion?' · coerente':' · versione diversa'):'non verificata');
+      }catch{out.textContent='Cache: non verificata';}
+    }
+    function openSettings(){document.body.classList.remove('movements-scroll-locked');syncSettingsControls();settingsModal.classList.add('open');settingsModal.setAttribute('aria-hidden','false');settingsModal.querySelector('.pref-body').scrollTop=0;v474RefreshVersion();}
     function closeSettings(){settingsModal.classList.remove('open');settingsModal.setAttribute('aria-hidden','true');syncMovementScrollLock()}
     document.getElementById('settingsBtn').addEventListener('click',openSettings);
     document.getElementById('settingsBack').addEventListener('click',closeSettings);
@@ -4430,7 +4473,7 @@ body.rev3.page-hidden .balance-panel .neon-glint,body.rev3.v452-starting .balanc
 
   <script>
     if(navigator.serviceWorker){
-      const setup=async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});if(navigator.onLine)reg.update().catch(()=>{});await navigator.serviceWorker.ready;const cache=await caches.open('tracking-spese-next-revamp-v473');const cached=await cache.match(new URL('./index.html',location.href).href);if(cached?.ok&&!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v461')){localStorage.setItem('tracciatore-spese-revamp-offline-ready-v461','1');showToast('App pronta anche senza connessione');}}catch{if(navigator.onLine)showToast('Modalità offline non ancora verificata');}};
+      const setup=async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});if(navigator.onLine)reg.update().catch(()=>{});await navigator.serviceWorker.ready;const cache=await caches.open('tracking-spese-next-revamp-v474');const cached=await cache.match(new URL('./index.html',location.href).href);if(cached?.ok&&!localStorage.getItem('tracciatore-spese-revamp-offline-ready-v461')){localStorage.setItem('tracciatore-spese-revamp-offline-ready-v461','1');showToast('App pronta anche senza connessione');}}catch{if(navigator.onLine)showToast('Modalità offline non ancora verificata');}};
       const scheduleSetup=()=>{if(v452Ready||!document.getElementById('v452RecoveryActions').hidden){setTimeout(setup,700);}else setTimeout(scheduleSetup,150);};requestAnimationFrame(scheduleSetup);
     }
     window.addEventListener('offline', () => {

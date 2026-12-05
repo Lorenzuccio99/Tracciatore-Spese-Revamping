@@ -1,6 +1,6 @@
-const CACHE_NAME='tracking-spese-next-revamp-v473';
+const CACHE_NAME='tracking-spese-next-revamp-v474';
 const INDEX_URL='./index.html';
-const VERSION='4.7.3';
+const VERSION='4.7.4';
 const SHELL=['./manifest.json','./apple-touch-icon.png','./apple-touch-icon-precomposed.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-1024.png','./icons/apple-touch-icon.png','./icons/favicon-32.png','./icons/favicon-16.png','./icona-app-1024.png'];
 async function validIndex(response){return response&&response.ok&&(await response.clone().text()).includes('data-app-version="'+VERSION+'"');}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const response=await fetch(INDEX_URL,{cache:'reload'});if(!await validIndex(response))throw Error('Versione HTML non corrispondente');const cache=await caches.open(CACHE_NAME);await cache.put(INDEX_URL,response.clone());await cache.put('./',response.clone());await Promise.allSettled(SHELL.map(async url=>{const r=await fetch(url,{cache:'reload'});if(r.ok)await cache.put(url,r);}));await self.skipWaiting();})()));
@@ -10,3 +10,5 @@ async function navigation(request){const cache=await caches.open(CACHE_NAME);con
 try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),1800);let r;try{r=await fetch(request,{cache:'no-store',signal:controller.signal});}finally{clearTimeout(timer);}if(r.ok){if(await validIndex(r))await cache.put(INDEX_URL,r.clone());return r;}}catch{}if(cached)return cached;return new Response('<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><p>Modalità offline non ancora disponibile. Collegati a internet e riapri l’app.</p></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8'}});}
 async function asset(request){const cache=await caches.open(CACHE_NAME);const hit=await cache.match(request);if(hit)return hit;try{const r=await fetch(request);if(r.ok)await cache.put(request,r.clone());return r;}catch{return Response.error();}}
 self.addEventListener('fetch',event=>{const r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;if(r.mode==='navigate')event.respondWith(navigation(r));else event.respondWith(asset(r));});
+
+self.addEventListener('message',event=>{if(event.data?.type==='REVAMP_VERSION'&&event.ports?.[0])event.ports[0].postMessage({version:VERSION,cache:CACHE_NAME});});

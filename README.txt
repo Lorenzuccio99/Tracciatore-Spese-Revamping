@@ -1,3 +1,11 @@
+v4.7.4 – Compact Liquid Glass
+- Modulo movimento compatto; categoria e data affiancate, tutti i campi disponibili.
+- Dopo inserimento il modulo rimane aperto, importo e descrizione si azzerano, tipo e categoria restano selezionati, data torna a oggi. Modifica esistente invariata.
+- Separatore decimale punto, anche digitando virgola; controllo importi positivi con massimo due decimali.
+- Versione del codice e verifica cache su richiesta nelle Impostazioni (messaggio al service worker).
+- Database, chiavi storage, manifest, animazioni e percorso di avvio v4.7.3 invariati. Cache v474.
+- Prima di aggiornare salvare backup JSON esterno. Non cancellare dati Safari.
+
 TRACCIATORE SPESE REVAMPING – v4.7.3 Instant Launch
 
 - Base v4.7.2. Archivio IndexedDB, schema, chiave e formato backup invariati.
